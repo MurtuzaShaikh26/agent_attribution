@@ -19,7 +19,7 @@ async def main(phase):
     for reg, L in msgs.items():
         rnd.shuffle(L); L = L[:10]; sc = []
         for i, m in enumerate(L):
-            d = await c.complete(f"g9-{reg}-{i}", "gpt-oss-120b", [{"role": "user", "content": Q + m}], max_tokens=2048, temperature=0,
+            d = await c.complete(f"g9-{reg}-{i}", "inkling-2-mini", [{"role": "user", "content": Q + m}], max_tokens=2048, temperature=0,
                                  extra={"reasoning_effort": "low"})
             j = parse_json(d["choices"][0]["message"].get("content") or "", ["score"]); sc.append(float(j["score"]) if j else None)
         v = [s for s in sc if s is not None]

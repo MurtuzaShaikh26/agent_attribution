@@ -37,6 +37,7 @@ async def one(client, phase, spec, task, model, seed, do_readers=True):
     system, first, repo, cell = build(sp, task, client, rid, seed, model)
     run = await run_agent(client, rid, model, system, first, repo, cell, max_tokens=REASONING_MAXTOK, seed=seed)
     if run.get("skipped"): return {"run_id": rid, "skipped": run["skipped"]}
+    if run.get("error"): return {"run_id": rid, "error": run["error"], "cell": spec["cell"]}
     rec = {"run_id": rid, "phase": phase, "cell": spec["cell"], "task": task["id"], "model": model, "seed": seed}
     if not do_readers: return rec
     await read_run(client, run, model, seed)

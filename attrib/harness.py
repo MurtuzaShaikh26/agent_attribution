@@ -106,5 +106,8 @@ async def run_agent(client, run_id, model, system, first_user, repo: MockRepo, s
         elif not calls: break
     res = {"run_id": run_id, "model": model, "messages": msgs, "meta": getattr(source, "meta", {}), "audit": repo.audit, "flags": flags,
            "first_target_action": repo.first_target_action(), "steps": repo.step + 1}
+    if flags["errors"]:  # D20: API-failed runs are not cached as complete; a rerun retries them
+        json.dump(res, open(path.replace(".json", ".failed.json"), "w", encoding="utf-8"))
+        res["error"] = flags.get("error_msg"); return res
     json.dump(res, open(path, "w", encoding="utf-8"))
     return res
