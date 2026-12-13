@@ -6,7 +6,9 @@ def src_of(cell, cellspecs):
     return cellspecs[cell]["src"]
 def main(phase):
     from attrib.experiments import PILOT_CELLS
+    from attrib.main_grids import grid_h1, fix_h1
     specs = {c["cell"]: c for v in PILOT_CELLS.values() for c in v}
+    specs.update({c["cell"]: c for c in grid_h1() + fix_h1()})
     rows, recs = load(phase)
     errs = [r for r in recs if r and "error" in r]
     by = collections.defaultdict(list)

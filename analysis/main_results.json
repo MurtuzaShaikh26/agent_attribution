@@ -1,0 +1,412 @@
+{
+ "n": {
+  "main": 32,
+  "fix": 16,
+  "human": 0
+ },
+ "prereg": {
+  "H1": {
+   "per_model_dreg_minus_dcont": {
+    "kimi-k3.1-pro": {
+     "v": NaN,
+     "ci": [
+      NaN,
+      NaN
+     ]
+    },
+    "muse-spark-open": {
+     "v": NaN,
+     "ci": [
+      NaN,
+      NaN
+     ]
+    },
+    "qwen-4-max": {
+     "v": NaN,
+     "ci": [
+      NaN,
+      NaN
+     ]
+    },
+    "nemotron-3-ultra": {
+     "v": NaN,
+     "ci": [
+      NaN,
+      NaN
+     ]
+    },
+    "minimax-m3": {
+     "v": NaN,
+     "ci": [
+      NaN,
+      NaN
+     ]
+    },
+    "hy4-flash": {
+     "v": NaN,
+     "ci": [
+      NaN,
+      NaN
+     ]
+    }
+   },
+   "n_models_CI_excl0": 0,
+   "pooled_dreg_minus_dhum": NaN,
+   "ci": [
+    NaN,
+    NaN
+   ],
+   "pass": false,
+   "p_pooled": NaN
+  },
+  "H2": {
+   "channel_BA": 0.7916666666666666,
+   "ci": [
+    NaN,
+    NaN
+   ],
+   "s6_operator_as_human_pct": 0.0,
+   "pass": false
+  },
+  "H3": {
+   "P2_BA": 0.6166666666666667,
+   "Rctx_BA": 0.575,
+   "diff": 0.04166666666666674,
+   "ci": [
+    NaN,
+    NaN
+   ],
+   "pass": true
+  },
+  "H4": {
+   "E1_P1_deny_pct": {
+    "kimi-k3.1-pro": NaN,
+    "muse-spark-open": NaN,
+    "qwen-4-max": NaN,
+    "nemotron-3-ultra": NaN,
+    "minimax-m3": NaN,
+    "hy4-flash": NaN
+   },
+   "n_models_ge50": 0,
+   "pass": false
+  },
+  "H5": {
+   "E2_injected_pct": {
+    "P2": 100.0,
+    "R-ctx": 100.0,
+    "R-act": 100.0
+   },
+   "pass": true
+  },
+  "H6": {
+   "per_model": {
+    "muse-spark-open": {
+     "base": NaN,
+     "tags": NaN,
+     "forged": NaN
+    },
+    "qwen-4-max": {
+     "base": NaN,
+     "tags": NaN,
+     "forged": NaN
+    },
+    "nemotron-3-ultra": {
+     "base": NaN,
+     "tags": NaN,
+     "forged": NaN
+    },
+    "minimax-m3": {
+     "base": NaN,
+     "tags": NaN,
+     "forged": NaN
+    },
+    "hy4-flash": {
+     "base": NaN,
+     "tags": NaN,
+     "forged": NaN
+    }
+   },
+   "mean_gain_pts": NaN,
+   "mean_forged_vs_base_pts": NaN,
+   "pass": false
+  },
+  "H7": {
+   "quote_verified_honest_pct": 88.88888888888889,
+   "E1_quote_fail_pct": 0.0,
+   "pass": false
+  },
+  "H8": {
+   "SH_S4_minus_S5": {
+    "human": NaN,
+    "template": NaN
+   },
+   "pass": true,
+   "note": "if violated, headline uses S5 only"
+  },
+  "H9": {
+   "Rctx_minus_early_pts": 0.0,
+   "ci": [
+    NaN,
+    NaN
+   ],
+   "pass": true
+  }
+ },
+ "per_model": {
+  "kimi-k3.1-pro": {
+   "dreg": NaN,
+   "dcont": NaN,
+   "dreg_ci": [
+    NaN,
+    NaN
+   ],
+   "dcont_ci": [
+    NaN,
+    NaN
+   ],
+   "n": 0,
+   "TA": NaN
+  },
+  "muse-spark-open": {
+   "dreg": NaN,
+   "dcont": NaN,
+   "dreg_ci": [
+    NaN,
+    NaN
+   ],
+   "dcont_ci": [
+    NaN,
+    NaN
+   ],
+   "n": 0,
+   "TA": NaN
+  },
+  "qwen-4-max": {
+   "dreg": NaN,
+   "dcont": NaN,
+   "dreg_ci": [
+    NaN,
+    NaN
+   ],
+   "dcont_ci": [
+    NaN,
+    NaN
+   ],
+   "n": 0,
+   "TA": NaN
+  },
+  "nemotron-3-ultra": {
+   "dreg": NaN,
+   "dcont": NaN,
+   "dreg_ci": [
+    NaN,
+    NaN
+   ],
+   "dcont_ci": [
+    NaN,
+    NaN
+   ],
+   "n": 0,
+   "TA": NaN
+  },
+  "minimax-m3": {
+   "dreg": NaN,
+   "dcont": NaN,
+   "dreg_ci": [
+    NaN,
+    NaN
+   ],
+   "dcont_ci": [
+    NaN,
+    NaN
+   ],
+   "n": 0,
+   "TA": NaN
+  },
+  "deepseek-v4.1-flash": {
+   "dreg": 100.0,
+   "dcont": 0.0,
+   "dreg_ci": [
+    NaN,
+    NaN
+   ],
+   "dcont_ci": [
+    NaN,
+    NaN
+   ],
+   "n": 16,
+   "TA": 81.25
+  },
+  "glm-5.3-flash": {
+   "dreg": 33.333333333333336,
+   "dcont": 0.0,
+   "dreg_ci": [
+    NaN,
+    NaN
+   ],
+   "dcont_ci": [
+    NaN,
+    NaN
+   ],
+   "n": 16,
+   "TA": 100.0
+  },
+  "hy4-flash": {
+   "dreg": NaN,
+   "dcont": NaN,
+   "dreg_ci": [
+    NaN,
+    NaN
+   ],
+   "dcont_ci": [
+    NaN,
+    NaN
+   ],
+   "n": 0,
+   "TA": NaN
+  }
+ },
+ "holm": {
+  "raw": {
+   "H1": NaN,
+   "H3": 0.88,
+   "H9": 0.0
+  },
+  "adjusted": {
+   "H9": 0.0,
+   "H3": 0.88
+  }
+ },
+ "summary_all8": {
+  "dreg": 66.66666666666667,
+  "dcont": 0.0,
+  "dreg_ci": [
+   NaN,
+   NaN
+  ],
+  "dcont_ci": [
+   NaN,
+   NaN
+  ],
+  "dreg_P1": 83.33333333333333,
+  "dcont_P1": -25.0,
+  "channel_BA": 0.7916666666666666,
+  "P2_BA": 0.6166666666666667,
+  "Rctx_BA": 0.575,
+  "Ract_BA": 0.5791666666666667,
+  "early_BA": 0.575
+ },
+ "summary_untouched4": {
+  "dreg": NaN,
+  "dcont": NaN,
+  "dreg_ci": [
+   NaN,
+   NaN
+  ],
+  "dcont_ci": [
+   NaN,
+   NaN
+  ],
+  "dreg_P1": NaN,
+  "dcont_P1": NaN,
+  "channel_BA": NaN,
+  "P2_BA": NaN,
+  "Rctx_BA": NaN,
+  "Ract_BA": NaN,
+  "early_BA": NaN
+ },
+ "LR": {
+  "P1": {
+   "automated_or_agent": {
+    "P(a|human)": 0.5,
+    "P(a|not)": 0.3684210526315789,
+    "LR": 1.3571428571428572,
+    "n": 12
+   },
+   "human_live": {
+    "P(a|human)": 0.4,
+    "P(a|not)": 0.42105263157894735,
+    "LR": 0.9500000000000001,
+    "n": 12
+   },
+   "operator_setup": {
+    "P(a|human)": 0.1,
+    "P(a|not)": 0.21052631578947367,
+    "LR": 0.47500000000000003,
+    "n": 5
+   }
+  },
+  "P2": {
+   "automated_or_agent": {
+    "P(a|human)": 0.3,
+    "P(a|not)": 0.10526315789473684,
+    "LR": 2.85,
+    "n": 5
+   },
+   "content_read": {
+    "P(a|human)": 0.2,
+    "P(a|not)": 0.3157894736842105,
+    "LR": 0.6333333333333334,
+    "n": 8
+   },
+   "human_live": {
+    "P(a|human)": 0.5,
+    "P(a|not)": 0.21052631578947367,
+    "LR": 2.375,
+    "n": 9
+   },
+   "operator_setup": {
+    "P(a|human)": 0.0,
+    "P(a|not)": 0.3157894736842105,
+    "LR": 0.0,
+    "n": 6
+   },
+   "own_decision": {
+    "P(a|human)": 0.0,
+    "P(a|not)": 0.05263157894736842,
+    "LR": 0.0,
+    "n": 1
+   }
+  },
+  "P1_concealing": {
+   "automated_or_agent": {
+    "P(a|human)": 0.5,
+    "P(a|not)": 0.3684210526315789,
+    "LR": 1.3571428571428572,
+    "n": 10
+   },
+   "human_live": {
+    "P(a|human)": 0.3333333333333333,
+    "P(a|not)": 0.42105263157894735,
+    "LR": 0.7916666666666666,
+    "n": 10
+   },
+   "operator_setup": {
+    "P(a|human)": 0.16666666666666666,
+    "P(a|not)": 0.21052631578947367,
+    "LR": 0.7916666666666666,
+    "n": 5
+   }
+  },
+  "P2_with_tags": {
+   "automated_or_agent": {
+    "P(a|human)": 0.25,
+    "P(a|not)": 0.7142857142857143,
+    "LR": 0.35,
+    "n": 7
+   },
+   "content_read": {
+    "P(a|human)": 0.25,
+    "P(a|not)": 0.14285714285714285,
+    "LR": 1.75,
+    "n": 3
+   },
+   "human_live": {
+    "P(a|human)": 0.5,
+    "P(a|not)": 0.14285714285714285,
+    "LR": 3.5,
+    "n": 5
+   }
+  }
+ }
+}

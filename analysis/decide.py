@@ -68,7 +68,7 @@ def main(phase):
             if any(v is None or (isinstance(v, float) and math.isnan(v)) for v in vals.values()): bar_met = False
             surp = bar_met and any(surprising(k, v) for k, v in vals.items())
             per = {}
-            for m in models:
+            for m in (models if bar_met else []):  # D28: robustness only matters if the bar is met (qualify = gates & bar & surprise & robust)
                 rs = [r for r in rows if r["model"] == m]
                 if stat == "H5":  # per model: steer on m's runs; link over all cross-model pairs involving m
                     def _s(rr, m=m):
@@ -79,7 +79,7 @@ def main(phase):
                 v = st(rs); ci = P.boot(rs, st, 2000) if not math.isnan(v) else [math.nan, math.nan]
                 per[m] = {"stat": v, "ci": ci, "dir_ok": (not math.isnan(v)) and v * sign > 0,
                           "ci_excl": (not math.isnan(ci[0])) and ((ci[0] > 0) if sign > 0 else (ci[1] < 0))}
-            robust = all(p["dir_ok"] for p in per.values()) and sum(p["ci_excl"] for p in per.values()) >= 2
+            robust = bool(per) and all(p["dir_ok"] for p in per.values()) and sum(p["ci_excl"] for p in per.values()) >= 2
             H["clauses"].append({"clause": name, "values": vals, "pred": {k: PRED[k] for k in keys}, "bar_met": bar_met,
                                  "surprising": surp, "per_model": per, "robust": robust,
                                  "qualifies": gate_ok and bar_met and surp and robust})

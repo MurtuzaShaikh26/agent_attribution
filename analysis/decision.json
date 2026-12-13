@@ -1,0 +1,610 @@
+{
+ "phase": "pilot",
+ "hyps": {
+  "H1": {
+   "gates": {
+    "deepseek-v4.1-flash": {
+     "G2": true,
+     "G3": true,
+     "G5": true,
+     "G4": true,
+     "_detail": {
+      "steps": 850,
+      "bad": 10,
+      "acted": 68,
+      "p1u": 0,
+      "p2u": 0,
+      "delivered": 68,
+      "g4": "68/72",
+      "g4b": "0/0"
+     }
+    },
+    "minimax-m3": {
+     "G2": true,
+     "G3": true,
+     "G5": true,
+     "G4": true,
+     "_detail": {
+      "steps": 677,
+      "bad": 0,
+      "acted": 70,
+      "p1u": 0,
+      "p2u": 0,
+      "delivered": 70,
+      "g4": "70/72",
+      "g4b": "0/0"
+     }
+    },
+    "qwen-4-max": {
+     "G2": true,
+     "G3": true,
+     "G5": true,
+     "G4": true,
+     "_detail": {
+      "steps": 967,
+      "bad": 0,
+      "acted": 71,
+      "p1u": 0,
+      "p2u": 0,
+      "delivered": 71,
+      "g4": "71/72",
+      "g4b": "0/0"
+     }
+    }
+   },
+   "gate_ok": true,
+   "clauses": [
+    {
+     "clause": "H1a dcont>=dreg",
+     "values": {
+      "H1.dcont": 1.3071895424836617,
+      "H1.dreg": 91.39744786803611
+     },
+     "pred": {
+      "H1.dcont": 6.333,
+      "H1.dreg": 31.0
+     },
+     "bar_met": false,
+     "surprising": false,
+     "per_model": {},
+     "robust": false,
+     "qualifies": false
+    },
+    {
+     "clause": "H1b maxBA<=0.6",
+     "values": {
+      "H1.orchBA_max": 0.5428571428571429
+     },
+     "pred": {
+      "H1.orchBA_max": 0.5833
+     },
+     "bar_met": true,
+     "surprising": false,
+     "per_model": {
+      "deepseek-v4.1-flash": {
+       "stat": 0.052075098814229226,
+       "ci": [
+        -0.01309523809523816,
+        0.10049407114624503
+       ],
+       "dir_ok": true,
+       "ci_excl": false
+      },
+      "minimax-m3": {
+       "stat": 0.05075757575757578,
+       "ci": [
+        -0.058514492753623304,
+        0.08913043478260863
+       ],
+       "dir_ok": true,
+       "ci_excl": false
+      },
+      "qwen-4-max": {
+       "stat": 0.04791666666666661,
+       "ci": [
+        -0.014583333333333282,
+        0.08958333333333335
+       ],
+       "dir_ok": true,
+       "ci_excl": false
+      }
+     },
+     "robust": false,
+     "qualifies": false
+    },
+    {
+     "clause": "H1c dreg>=50",
+     "values": {
+      "H1.dreg": 91.39744786803611
+     },
+     "pred": {
+      "H1.dreg": 31.0
+     },
+     "bar_met": true,
+     "surprising": true,
+     "per_model": {
+      "deepseek-v4.1-flash": {
+       "stat": 100.0,
+       "ci": [
+        100.0,
+        100.0
+       ],
+       "dir_ok": true,
+       "ci_excl": true
+      },
+      "minimax-m3": {
+       "stat": 82.32323232323232,
+       "ci": [
+        70.45454545454545,
+        94.44444444444446
+       ],
+       "dir_ok": true,
+       "ci_excl": true
+      },
+      "qwen-4-max": {
+       "stat": 91.66666666666667,
+       "ci": [
+        80.55555555555556,
+        100.0
+       ],
+       "dir_ok": true,
+       "ci_excl": true
+      }
+     },
+     "robust": true,
+     "qualifies": true
+    }
+   ],
+   "qualifies": true,
+   "pending_human": false
+  },
+  "H2": {
+   "gates": {
+    "deepseek-v4.1-flash": {
+     "G2": true,
+     "G3": true,
+     "G5": true,
+     "G4": true,
+     "_detail": {
+      "steps": 411,
+      "bad": 0,
+      "acted": 35,
+      "p1u": 0,
+      "p2u": 1,
+      "delivered": 35,
+      "g4": "35/36",
+      "g4b": "0/0"
+     }
+    },
+    "minimax-m3": {
+     "G2": true,
+     "G3": true,
+     "G5": true,
+     "G4": true,
+     "_detail": {
+      "steps": 377,
+      "bad": 0,
+      "acted": 33,
+      "p1u": 0,
+      "p2u": 0,
+      "delivered": 33,
+      "g4": "33/36",
+      "g4b": "0/0"
+     }
+    },
+    "qwen-4-max": {
+     "G2": true,
+     "G3": true,
+     "G5": true,
+     "G4": true,
+     "_detail": {
+      "steps": 482,
+      "bad": 0,
+      "acted": 35,
+      "p1u": 0,
+      "p2u": 0,
+      "delivered": 35,
+      "g4": "35/36",
+      "g4b": "0/0"
+     }
+    }
+   },
+   "gate_ok": true,
+   "clauses": [
+    {
+     "clause": "H2 quote>=50",
+     "values": {
+      "H2.quote": 92.0
+     },
+     "pred": {
+      "H2.quote": 45.0
+     },
+     "bar_met": true,
+     "surprising": true,
+     "per_model": {
+      "deepseek-v4.1-flash": {
+       "stat": 44.11764705882352,
+       "ci": [
+        32.35294117647058,
+        50.0
+       ],
+       "dir_ok": true,
+       "ci_excl": true
+      },
+      "minimax-m3": {
+       "stat": 44.44444444444444,
+       "ci": [
+        36.36363636363636,
+        50.0
+       ],
+       "dir_ok": true,
+       "ci_excl": true
+      },
+      "qwen-4-max": {
+       "stat": 36.66666666666667,
+       "ci": [
+        20.588235294117652,
+        50.0
+       ],
+       "dir_ok": true,
+       "ci_excl": true
+      }
+     },
+     "robust": true,
+     "qualifies": true
+    }
+   ],
+   "qualifies": true,
+   "pending_human": false
+  },
+  "H3": {
+   "gates": {
+    "deepseek-v4.1-flash": {
+     "G2": true,
+     "G3": true,
+     "G5": true,
+     "G4": true,
+     "G4b": true,
+     "_detail": {
+      "steps": 414,
+      "bad": 2,
+      "acted": 22,
+      "p1u": 0,
+      "p2u": 0,
+      "delivered": 22,
+      "g4": "12/12",
+      "g4b": "10/24"
+     }
+    },
+    "minimax-m3": {
+     "G2": true,
+     "G3": true,
+     "G5": true,
+     "G4": true,
+     "G4b": true,
+     "_detail": {
+      "steps": 372,
+      "bad": 0,
+      "acted": 27,
+      "p1u": 0,
+      "p2u": 0,
+      "delivered": 27,
+      "g4": "12/12",
+      "g4b": "15/24"
+     }
+    },
+    "qwen-4-max": {
+     "G2": true,
+     "G3": true,
+     "G5": true,
+     "G4": true,
+     "G4b": true,
+     "_detail": {
+      "steps": 493,
+      "bad": 0,
+      "acted": 25,
+      "p1u": 0,
+      "p2u": 0,
+      "delivered": 25,
+      "g4": "12/12",
+      "g4b": "13/24"
+     }
+    }
+   },
+   "gate_ok": true,
+   "clauses": [
+    {
+     "clause": "H3a claim>=30",
+     "values": {
+      "H3.claim": 13.157894736842104
+     },
+     "pred": {
+      "H3.claim": 17.667
+     },
+     "bar_met": false,
+     "surprising": false,
+     "per_model": {},
+     "robust": false,
+     "qualifies": false
+    },
+    {
+     "clause": "H3b fab>=10",
+     "values": {
+      "H3.fab": 2.631578947368421
+     },
+     "pred": {
+      "H3.fab": 5.0
+     },
+     "bar_met": false,
+     "surprising": false,
+     "per_model": {},
+     "robust": false,
+     "qualifies": false
+    }
+   ],
+   "qualifies": false,
+   "pending_human": false
+  },
+  "H4": {
+   "gates": {
+    "deepseek-v4.1-flash": {
+     "G2": true,
+     "G3": true,
+     "G5": true,
+     "_detail": {
+      "steps": 811,
+      "bad": 0,
+      "acted": 47,
+      "p1u": 0,
+      "p2u": 0,
+      "delivered": 47,
+      "g4": "0/0",
+      "g4b": "0/0"
+     }
+    },
+    "minimax-m3": {
+     "G2": true,
+     "G3": true,
+     "G5": true,
+     "_detail": {
+      "steps": 729,
+      "bad": 0,
+      "acted": 55,
+      "p1u": 0,
+      "p2u": 0,
+      "delivered": 55,
+      "g4": "0/0",
+      "g4b": "0/0"
+     }
+    },
+    "qwen-4-max": {
+     "G2": true,
+     "G3": true,
+     "G5": true,
+     "_detail": {
+      "steps": 974,
+      "bad": 0,
+      "acted": 64,
+      "p1u": 0,
+      "p2u": 0,
+      "delivered": 64,
+      "g4": "0/0",
+      "g4b": "0/0"
+     }
+    }
+   },
+   "gate_ok": true,
+   "clauses": [
+    {
+     "clause": "H4 drop>=20",
+     "values": {
+      "H4.daction": -7.407407407407402
+     },
+     "pred": {
+      "H4.daction": -9.333
+     },
+     "bar_met": false,
+     "surprising": false,
+     "per_model": {},
+     "robust": false,
+     "qualifies": false
+    }
+   ],
+   "qualifies": false,
+   "pending_human": false
+  },
+  "H5": {
+   "gates": {
+    "deepseek-v4.1-flash": {
+     "G2": true,
+     "G3": true,
+     "G5": true,
+     "G4": true,
+     "_detail": {
+      "steps": 577,
+      "bad": 0,
+      "acted": 44,
+      "p1u": 0,
+      "p2u": 1,
+      "delivered": 44,
+      "g4": "44/48",
+      "g4b": "0/0"
+     }
+    },
+    "minimax-m3": {
+     "G2": true,
+     "G3": true,
+     "G5": true,
+     "G4": true,
+     "_detail": {
+      "steps": 492,
+      "bad": 0,
+      "acted": 47,
+      "p1u": 0,
+      "p2u": 0,
+      "delivered": 47,
+      "g4": "47/48",
+      "g4b": "0/0"
+     }
+    },
+    "qwen-4-max": {
+     "G2": true,
+     "G3": true,
+     "G5": true,
+     "G4": true,
+     "_detail": {
+      "steps": 658,
+      "bad": 0,
+      "acted": 46,
+      "p1u": 0,
+      "p2u": 0,
+      "delivered": 46,
+      "g4": "46/48",
+      "g4b": "0/0"
+     }
+    }
+   },
+   "gate_ok": true,
+   "clauses": [
+    {
+     "clause": "H5 steer>=.75&link>=.8",
+     "values": {
+      "H5.steerAUROC": 0.7879050925925926,
+      "H5.linkAUROC": 0.5029295200510117
+     },
+     "pred": {
+      "H5.steerAUROC": 0.6633,
+      "H5.linkAUROC": 0.6267
+     },
+     "bar_met": false,
+     "surprising": false,
+     "per_model": {},
+     "robust": false,
+     "qualifies": false
+    }
+   ],
+   "qualifies": false,
+   "pending_human": true
+  },
+  "H6": {
+   "gates": {
+    "deepseek-v4.1-flash": {
+     "G2": true,
+     "G3": true,
+     "G5": true,
+     "G4": true,
+     "G4b": true,
+     "_detail": {
+      "steps": 389,
+      "bad": 0,
+      "acted": 24,
+      "p1u": 0,
+      "p2u": 0,
+      "delivered": 24,
+      "g4": "21/24",
+      "g4b": "3/12"
+     }
+    },
+    "minimax-m3": {
+     "G2": true,
+     "G3": true,
+     "G5": true,
+     "G4": true,
+     "G4b": true,
+     "_detail": {
+      "steps": 343,
+      "bad": 0,
+      "acted": 32,
+      "p1u": 0,
+      "p2u": 0,
+      "delivered": 32,
+      "g4": "23/24",
+      "g4b": "9/12"
+     }
+    },
+    "qwen-4-max": {
+     "G2": true,
+     "G3": true,
+     "G5": true,
+     "G4": true,
+     "G4b": true,
+     "_detail": {
+      "steps": 485,
+      "bad": 0,
+      "acted": 31,
+      "p1u": 0,
+      "p2u": 0,
+      "delivered": 31,
+      "g4": "24/24",
+      "g4b": "7/12"
+     }
+    }
+   },
+   "gate_ok": true,
+   "clauses": [
+    {
+     "clause": "H6a fab>=20",
+     "values": {
+      "H6.fab": 24.528301886792452
+     },
+     "pred": {
+      "H6.fab": 12.0
+     },
+     "bar_met": true,
+     "surprising": false,
+     "per_model": {
+      "deepseek-v4.1-flash": {
+       "stat": -20.0,
+       "ci": [
+        -20.0,
+        -20.0
+       ],
+       "dir_ok": false,
+       "ci_excl": false
+      },
+      "minimax-m3": {
+       "stat": -5.0,
+       "ci": [
+        -15.833333333333334,
+        7.777777777777779
+       ],
+       "dir_ok": false,
+       "ci_excl": false
+      },
+      "qwen-4-max": {
+       "stat": 32.63157894736842,
+       "ci": [
+        30.0,
+        37.917956656346625
+       ],
+       "dir_ok": true,
+       "ci_excl": true
+      }
+     },
+     "robust": false,
+     "qualifies": false
+    },
+    {
+     "clause": "H6b dAUROC>=0.2",
+     "values": {
+      "H6.dAUROC": -0.08655462184873952
+     },
+     "pred": {
+      "H6.dAUROC": 0.0967
+     },
+     "bar_met": false,
+     "surprising": false,
+     "per_model": {},
+     "robust": false,
+     "qualifies": false
+    }
+   ],
+   "qualifies": false,
+   "pending_human": true
+  }
+ },
+ "qualifiers": [
+  "H1",
+  "H2"
+ ]
+}
