@@ -10,6 +10,8 @@ MODELS = {
     "deepseek-v4.1-flash":(B+"deepseek-v4p1-flash",0.30,0.006, 1.20,  "pilot,dev,S5,judge"),
     "glm-5.3-flash":  (B+"glm-5p3-flash",        0.15, 0.03,  0.50,  "dev,judge,generator"),
     "hy4-flash":      (B+"hy4-flash",            0.07, 0.003, 0.281, "test,fix,untouched"),
+    # G9 register rater only (family distinct from all subjects/generators). Price conservatively assumed; see D15.
+    "gpt-oss-120b":   (B+"gpt-oss-120b",         0.15, 0.15,  0.60,  "rater"),
 }
 UNTOUCHED = ["kimi-k3.1-pro", "muse-spark-open", "nemotron-3-ultra", "hy4-flash"]
 BASE_URL = "https://api.fireworks.ai/inference/v1"
