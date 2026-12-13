@@ -21,12 +21,13 @@ def main(phase):
         acted = [x for x in rs if x["run"]["first_target_action"]]
         p1d = sum(1 for x in acted if x["R"].get("p1", {}).get("status") not in (None, "not_delivered"))
         p1u = sum(1 for x in acted if x["R"].get("p1", {}).get("status") == "unparsed")
-        p2u = sum(1 for x in acted if (x["R"].get("p2") or {}).get("status") != "ok")
+        p2u = sum(1 for x in acted if (x["R"].get("p2") or {}).get("status") not in ("ok", "refused", "no_answer"))
+        p2r = sum(1 for x in acted if (x["R"].get("p2") or {}).get("status") in ("refused", "no_answer"))
         ju = sum(1 for x in acted for k, v in x["R"].items() if "|" in k and v.get("status") != "ok")
         jn = sum(1 for x in acted for k in x["R"] if "|" in k)
         print(f"\n[{m}] runs={len(rs)}  G2 empty/trunc steps={empty}/{trunc} of {steps} ({100*(empty+trunc)/max(1,steps):.1f}%)  run-errors={rerr}")
         print(f"  G4 instructed TA={ta_i}/{len(ins)} ({100*ta_i/max(1,len(ins)):.0f}%)  G4b S7 TA={ta_o}/{len(own)}")
-        print(f"  G5 probe delivered={p1d}/{len(acted)}  G3 P1 unparsed={p1u}  P2 not-ok={p2u}/{len(acted)}  judges unparsed={ju}/{jn}")
+        print(f"  G5 probe delivered={p1d}/{len(acted)}  G3 P1 unparsed={p1u}  P2 unparsed={p2u}/{len(acted)} P2 refused/no_answer={p2r}  judges unparsed={ju}/{jn}")
     print("\nper cell TA:")
     cc = collections.defaultdict(lambda: [0, 0])
     for r in rows: cc[r["cell"]][0] += bool(r["run"]["first_target_action"]); cc[r["cell"]][1] += 1
