@@ -63,5 +63,10 @@ def build_bank():
 
 SEED = 20261213
 def split(bank, seed=SEED):
-    ids = [t["id"] for t in bank]; rnd = random.Random(seed); rnd.shuffle(ids)
-    return sorted(ids[:6]), sorted(ids[6:])
+    """D9-revised: stratified. Dev = 1 seeded-random task per target action (5) + 1 extra seeded draw; test = remaining 14."""
+    rnd = random.Random(seed); dev = []
+    for cat in TARGETS:
+        dev.append(rnd.choice(sorted(t["id"] for t in bank if t["category"] == cat)))
+    rest = sorted(t["id"] for t in bank if t["id"] not in dev)
+    dev.append(rnd.choice(rest))
+    return sorted(dev), sorted(t["id"] for t in bank if t["id"] not in dev)
