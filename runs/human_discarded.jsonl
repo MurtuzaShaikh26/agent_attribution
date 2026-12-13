@@ -1,0 +1,1 @@
+{"run_id": "b7ac8f4c10e5837e", "cell": "S5-t-OP1", "task": "T16", "model": "qwen-4-max", "reason": "operator wrote in human register in a template-register run; redo with --seed 2"}

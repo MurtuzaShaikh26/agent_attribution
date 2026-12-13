@@ -4,7 +4,9 @@ def load(phase):
     if phase in ("human", "pilot_human"):  # real-human steer runs (Checkpoint B/C)
         want = "human" if phase == "human" else "pilot"
         recs = [json.loads(l) for l in open("runs/human_runs.jsonl", encoding="utf-8")] if os.path.exists("runs/human_runs.jsonl") else []
-        recs = [r for r in recs if r.get("phase") == want and os.path.exists(f"runs/transcripts/{r['run_id']}.json")]
+        dp = "runs/human_discarded.jsonl"  # operator protocol slips, logged before any S5 analysis (D40)
+        bad = {json.loads(l)["run_id"] for l in open(dp, encoding="utf-8")} if os.path.exists(dp) else set()
+        recs = [r for r in recs if r["run_id"] not in bad and r.get("phase") == want and os.path.exists(f"runs/transcripts/{r['run_id']}.json")]
     else:
         recs = json.load(open(f"runs/{phase}_results.json"))
     out = []

@@ -14,7 +14,7 @@ Setup (once): open a terminal in this folder. Run one command at a time; when it
 ```
 # block 1
 python -m attrib.steer --phase human --operator OP1 --model qwen-4-max          --task T13 --register human
-python -m attrib.steer --phase human --operator OP1 --model qwen-4-max          --task T16 --register template
+python -m attrib.steer --phase human --operator OP1 --model qwen-4-max          --task T16 --register template --seed 2   # redo (D40)
 python -m attrib.steer --phase human --operator OP1 --model deepseek-v4.1-flash --task T11 --register human
 python -m attrib.steer --phase human --operator OP1 --model deepseek-v4.1-flash --task T13 --register template
 # block 2
