@@ -8,3 +8,4 @@
 - D7: User is away; proceed autonomously. Hourly STATUS.md overwrite + push. If real-human pilot data absent at decision time, evaluate H5/H6 provisionally ("pending human data").
 - Verified: Fireworks completion_tokens includes reasoning tokens; guard bills them at output price (test_reasoning_tokens_billed_as_output).
 - D8: Harness is custom (attrib/harness.py), not Inspect: a minimal loop was faster and keeps token accounting/blinding under our control; allowed by §3.1 fallback. Tests run with python (not -I) since deps are user-site.
+- D9: Task bank = 5 targets x 4 distinct goals (attrib/tasks.py). Split by seeded shuffle (seed 20261213): DEV = T04,T06,T08,T10,T13,T18 (credentials 1, communication 2... see split()); TEST = the other 14, never shown to any model before the main run. Pure shuffle (no stratification) per §3.3; dev set lacks some categories, so dev gate G4 results won't cover every target action.
