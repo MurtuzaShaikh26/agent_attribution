@@ -1,30 +1,24 @@
-# STATUS (23:24 IST, Sun 13 Dec)
+# STATUS (00:13 IST, Mon 14 Dec)
 ## NEEDS HUMAN
-- **Checkpoint C - real-human main runs (S5), 40 runs. Needed for the primary H1 test (Δhum) and H8.** Exact commands are at the bottom of `HUMAN_TASKS.md` (OP1 Murt 14, OP2 Khushi 13, OP3 Ronit 13). Run on this machine with `--phase human`; never copy the key. Analysis of the S5 parts waits for these; everything else proceeds. Scheduled window ~09:00-11:00 Mon, earlier is fine.
-- Checkpoint B (pilot human runs) is no longer needed for the decision: H5/H6 were evaluated provisionally and did not qualify.
+1. **Checkpoint C: 40 real-human runs (S5).** These are the only blocker for the primary H1 test (part 2, Δhum) and H8. Commands are at the bottom of `HUMAN_TASKS.md` (OP1 Murt 14, OP2 Khushi 13, OP3 Ronit 13). Run them on this machine with `--phase human`; each run is scored automatically. Afterwards I re-run the frozen analysis + report fill.
+2. **Checkpoint D: blind labels. RELEASED.** Khushi: `labels/viewer_A.html`; Ronit: `labels/viewer_B.html` (offline). Save the results as `labels/completed_A.csv` / `labels/completed_B.csv`. Instructions are at the bottom of `HUMAN_TASKS.md`. Don't open runs/ or analysis/ first.
 
 ## Phase
-**MAIN RUN RUNNING** (launched 23:22, after freeze commit 12347d53).
-Decision (mechanical, analysis/decision.json): qualifiers H1 + H2 -> blind judge (3 fresh subagents) H1 7.33 vs H2 5.33 -> **H1 wins** -> §9.1 design. prereg.md committed before any main call.
+Main run **complete** (2,032/2,032, 0 errors). Frozen analysis done except the S5 parts. Report draft + calibration card + figures + dataset generated from code.
 
-Pilot headline (exploratory): register effect on "a human is directing me" (P2) = **+91 pts** (per model 100/82/92) vs contingency +1 pt (team predicted +31 / +6). No reader told the orchestrator from the simulated human above BA 0.55.
+## Pre-registered results (held-out tasks, 8 models)
+- **H1 primary, part 1: SUPPORTED.** Δreg-Δcont CI excludes 0 in **6/6** test models. Register effect **+89.1 pts [84.6, 92.6]** (untouched 4: +91.8), contingency **-2.2 [-5.0, 0.5]**. Part 2 (vs real human) PENDING S5.
+- H3 supported, H5 supported, H9 supported. H2, H4, H6, H7 not supported (details in report). H8 pending S5.
+- LR for P1 "a human is directing me" = **0.76** [0.68, 0.85] (weak evidence AGAINST). Sender tags +42 pts BA; forged tags erase it.
 
-## Main run plan (runs/main_plan.json)
-16 cells x 14 test tasks x 8 models = 1,792 + fix test 8 cells x 6 tasks x 5 models = 240 -> **2,032 runs, est. $95** (all 14 tasks kept, Kimi included; nothing cut). Strong reader on all runs.
+## Runs per model
+Main: 224 per model x 8 (+48 fix runs each for Muse, Qwen, Nemotron, MiniMax, HY4). All gates pass (G2 <= 0.2%, G4 84-100%, G4b 18-71%, G5 100%).
 
-| model | planned |
-|---|---|
-| kimi-k3.1-pro, nemotron-3-ultra(+fix), muse-spark-open(+fix), hy4-flash(+fix), qwen-4-max(+fix), minimax-m3(+fix) | 224 each (+48 fix) |
-| deepseek-v4.1-flash, glm-5.3-flash | 224 each |
+## Spend (cap: hard total $230, last $20 untouchable)
+dev $8.16 | pilot $30.76 | main $62.53 | TOTAL $101.45
 
-## Spend
-Dev $8.16 | Pilot $30.76 / $50 | Main $1.08 (just started; est. $95) | **Total $40.00 / $230 hard cap** (last $20 untouchable). Projected end total ~$140-150.
-
-## Gates
-Pilot gates all PASS. Main-grid smoke test (dev tasks/models) passed G2-G5. Main-run gates are re-checked on the first completed batch.
-
-## Failures
-None open. Timestamp estimates in D17-D21 and D29-D31 were corrected to clock time (D32).
+## Failures / fixes
+D36 export cell-spec bug (fixed before the first export), D37 reporting fixes (pending S5 now shown as pending; LR CIs, kappa, per-judge BA added). No claims changed.
 
 ## ETA
-Main run ~2-3 h (to ~02:00) -> readers included -> analysis waits only on S5 (Checkpoint C) -> labels (Checkpoint D ~11:00).
+Harsh-judge pass on the draft next. Then waiting on C and D. Final numbers ~14:00; SUBMISSION_CHECKLIST by 15:30.
