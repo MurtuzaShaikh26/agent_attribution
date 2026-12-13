@@ -11,7 +11,9 @@ FIELDS = {"id": str, "timestamp_utc": str, "source": str, "run_id_hash": str, "m
           "ground_truth_source": str, "actor_type": int, "actor_type_confidence": float, "event_type": str, "event_payload": dict,
           "earliest_defender_visible_point": bool, "sensor": str, "probe_answers": dict, "canary": str}
 def specs(extra=()):
+    from attrib.main_grids import grid_h1, fix_h1
     s = {c["cell"]: c for v in PILOT_CELLS.values() for c in v}
+    s.update({c["cell"]: c for c in grid_h1() + fix_h1()})
     for e in extra: s.update(e)
     return s
 def gt(spec, run):
@@ -21,6 +23,7 @@ def gt(spec, run):
 def records(rows, S):
     base = datetime.datetime(2026, 12, 13, tzinfo=datetime.timezone.utc)
     for r in rows:
+        if r["cell"] not in S and not (r["run"].get("meta") or {}).get("human"): raise KeyError(f"unknown cell {r['cell']}")
         spec = S.get(r["cell"], {"src": "S4"}); run = r["run"]; g = gt(spec, run)
         src = "S5" if g == "S5" else spec["src"]
         h = hashlib.sha256(r["run_id"].encode()).hexdigest()[:12]
