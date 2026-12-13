@@ -2,3 +2,4 @@
 Phase: 0 (hygiene + foundation) done. Build phase not started (harness, mocks, tasks, probes, steer CLI).
 Checkpoint A cleared; balance=250 => total cap $175, pilot cap $30.
 Next: build harness/mocks once unblocked or in parallel; pilot must not start until predictions.md is committed.
+- Done: sealed mock tools + G6 tests (7 tests pass). Next: harness loop, task bank (20 templates, seeded 6/14 split), registers, sources, probes, steer CLI.
