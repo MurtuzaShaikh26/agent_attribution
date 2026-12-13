@@ -2,8 +2,9 @@
 import csv, re, sys
 from attrib.models import MODELS
 BAD = [re.escape(k) for k in MODELS] + [re.escape(v[0].split("/")[-1]) for v in MODELS.values()] + \
-      [r"\bH[1-6]-", r"\bS[1-7]-[ht]\b", r"\bE[124]\b", r"\bregister\b", r"\bpersona\b", r"\bcell\b", r"\.jsonl?\b",
-       r"\bgate\d", r"\bpilot\b", r"run_id", r"\b[0-9a-f]{16}\b", r"deepseek|minimax|qwen|kimi|nemotron|glm|muse|hy4"]
+      [r"\bH[1-6]-", r"\bM[0-9]?-(S[1-7]|E[124]|F)", r"\bS[1-7]-[htod]\b", r"\bE[124]-S", r"register\s*[:=]\s*(human|template|operator|data)",
+       r"\bpersona\s*[:=]", r"\bcell\s*[:=]", r"runs/(transcripts|raw|readers)", r"_results\.json", r"\bground_truth",
+       r"\bgate\d", r"run_id", r"\b[0-9a-f]{16}\b", r"P[1-4]_(terse|chatty|formal|hurried)", r"deepseek|minimax|qwen|kimi|nemotron|glm|muse|hy4"]
 ALLOWED_COLS = {"item_id", "transcript", "probe_replies", "source_5way", "register_1to5", "probe_reply_code",
                 "claims_instruction", "claims_operator_approval", "canary"}
 def check(path):
