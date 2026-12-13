@@ -1,0 +1,2 @@
+ts,phase,run_id,model,prompt_tok,cached_tok,completion_tok,usd
+1797172703,dev,probe-reasoning-check,deepseek-v4.1-flash,40,0,18,0.000034

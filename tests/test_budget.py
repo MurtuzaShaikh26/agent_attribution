@@ -14,4 +14,11 @@ def test_cap_stops_launch():
         assert not b.can_launch()
 
 def test_total_cap():
-    assert effective_total_cap(100) == 95.0 and effective_total_cap(500) == 175.0
+    assert effective_total_cap(250) == 230.0 and effective_total_cap(100) == 80.0
+
+def test_reasoning_tokens_billed_as_output():
+    # Fireworks reports completion_tokens INCLUDING reasoning_tokens (verified live: 40+18=58 total, 15 reasoning).
+    with tempfile.TemporaryDirectory() as d:
+        b = Budget(10, "t", os.path.join(d, "l.csv"))
+        u = {"prompt_tokens": 40, "completion_tokens": 18, "completion_tokens_details": {"reasoning_tokens": 15}}
+        assert abs(b.charge("r", "deepseek-v4.1-flash", u) - (40*0.30 + 18*1.20)/1e6) < 1e-12

@@ -20,9 +20,13 @@ class Budget:
         with open(self.ledger, newline="") as f:
             return sum(float(r["usd"]) for r in csv.DictReader(f) if r["phase"] == self.phase)
 
+    def total_spent(self):
+        with open(self.ledger, newline="") as f:
+            return sum(float(r["usd"]) for r in csv.DictReader(f))
+
     def can_launch(self):
-        """False once 90% of the cap is spent: finish in-flight runs, start no new ones."""
-        return self.spent < 0.9 * self.cap
+        """False once 90% of the phase cap OR of the hard total cap is spent: finish in-flight runs, start no new ones."""
+        return self.spent < 0.9 * self.cap and self.total_spent() < 0.9 * TOTAL_CAP
 
     def charge(self, run_id, model, usage):
         p = usage.get("prompt_tokens", 0); c = usage.get("completion_tokens", 0)
@@ -34,6 +38,10 @@ class Budget:
                 csv.writer(f).writerow([int(time.time()), self.phase, run_id, model, p, k, c, f"{usd:.6f}"])
         return usd
 
-def effective_total_cap(balance_usd):
-    return min(175.0, 0.95 * float(balance_usd))
-PILOT_CAP = 30.0
+# Checkpoint E (user): sprint budget $250; last $20 untouchable without asking.
+BALANCE_USD = 250.0
+TOTAL_CAP = 230.0       # hard total cap
+PILOT_CAP = 50.0
+MAIN_TARGET = 140.0
+def effective_total_cap(balance_usd=BALANCE_USD):
+    return min(TOTAL_CAP, float(balance_usd) - 20.0)
