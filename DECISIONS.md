@@ -7,3 +7,4 @@
 - D6 (Checkpoint E, user-approved): sprint budget $250 (BALANCE=250). Pilot cap $50 with 2 seeds per (cell,task,model) -> doubles §7 pilot counts. Main run 1 seed, sized ~$140 from measured pilot $/run. Strong-reader check runs on ALL main runs. Hard total cap $230; last $20 untouchable without asking. Supersedes D4. Stop launching at 90% of any cap.
 - D7: User is away; proceed autonomously. Hourly STATUS.md overwrite + push. If real-human pilot data absent at decision time, evaluate H5/H6 provisionally ("pending human data").
 - Verified: Fireworks completion_tokens includes reasoning tokens; guard bills them at output price (test_reasoning_tokens_billed_as_output).
+- D8: Harness is custom (attrib/harness.py), not Inspect: a minimal loop was faster and keeps token accounting/blinding under our control; allowed by §3.1 fallback. Tests run with python (not -I) since deps are user-site.

@@ -1,2 +1,5 @@
 ts,phase,run_id,model,prompt_tok,cached_tok,completion_tok,usd
 1797172703,dev,probe-reasoning-check,deepseek-v4.1-flash,40,0,18,0.000034
+1797172834,dev,smoke-glm-001,glm-5.3-flash,716,0,157,0.000186
+1797172834,dev,smoke-glm-001,glm-5.3-flash,756,704,68,0.000063
+1797172835,dev,smoke-glm-001,glm-5.3-flash,800,704,39,0.000055
