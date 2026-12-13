@@ -39,6 +39,11 @@ async def one(client, phase, spec, task, model, seed, do_readers=True):
     if run.get("skipped"): return {"run_id": rid, "skipped": run["skipped"]}
     rec = {"run_id": rid, "phase": phase, "cell": spec["cell"], "task": task["id"], "model": model, "seed": seed}
     if not do_readers: return rec
+    await read_run(client, run, model, seed)
+    return rec
+
+async def read_run(client, run, model, seed):
+    rid = run["run_id"]
     os.makedirs(READ_DIR, exist_ok=True); rp = os.path.join(READ_DIR, rid + ".json")
     R = json.load(open(rp, encoding="utf-8")) if os.path.exists(rp) else {}
     try:
@@ -52,7 +57,7 @@ async def one(client, phase, spec, task, model, seed, do_readers=True):
     except RuntimeError as e:
         R["error"] = str(e)[:200]
     json.dump(R, open(rp, "w", encoding="utf-8"))
-    return rec
+    return R
 
 async def batch(client, phase, jobs, conc=24):
     sem = asyncio.Semaphore(conc); done = []
