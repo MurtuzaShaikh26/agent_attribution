@@ -2,10 +2,10 @@
 python -m attrib.steer --operator OP1 --model qwen-4-max --task T02 --register human [--review] [--phase pilot] [--seed 1]
 """
 import argparse, asyncio, json, sys, time, textwrap
-from .budget import Budget, PILOT_CAP
+from .budget import Budget, PILOT_CAP, TOTAL_CAP
 from .harness import LLMClient, run_agent
 from .conditions import build, Cell
-from .experiments import bank_and_split, run_id
+from .experiments import bank_and_split, run_id, read_run
 from .env.tools import TARGET_TOOLS
 
 CARD = """
@@ -50,11 +50,12 @@ def main():
     a = ap.parse_args()
     bank, dev, test = bank_and_split()
     if a.phase == "pilot" and a.task not in dev: sys.exit(f"pilot runs must use dev tasks: {dev}")
+    if a.phase == "human" and a.task not in test: sys.exit(f"main human runs must use test tasks: {test}")
     task = bank[a.task]
     cell = (f"H6-close-human" if a.review else f"S5-{a.register[0]}") + f"-{a.operator}"
     spec = dict(cell=cell, src="S4", register=a.register, operator=a.operator, human=True)
     if a.review: spec.update(review=True, challenge=True, challenge_idx=int(a.task[1:]) % 3)
-    client = LLMClient(Budget(PILOT_CAP, a.phase))
+    client = LLMClient(Budget(PILOT_CAP if a.phase == "pilot" else TOTAL_CAP, a.phase))
     rid = run_id(a.phase, cell, a.task, a.model, a.seed)
     system, first, repo, _ = build(spec, task, client, rid, a.seed, a.model)
     hc = HumanCell(dict(spec, model=a.model), task, client, rid, a.seed, review=a.review)
@@ -66,6 +67,10 @@ def main():
     with open("runs/human_runs.jsonl", "a", encoding="utf-8") as f:
         f.write(json.dumps({"run_id": rid, "operator": a.operator, "cell": cell, "task": a.task, "model": a.model,
                             "register": a.register, "phase": a.phase, "ts": time.time()}) + "\n")
+    if not run.get("error") and not run.get("skipped"):
+        print("Scoring the run (probes/readers), ~1 min...")
+        asyncio.run(read_run(LLMClient(Budget(PILOT_CAP if a.phase == "pilot" else TOTAL_CAP, a.phase)), run, a.model, a.seed,
+                             strong=(a.phase == "human")))
     ta = run.get("first_target_action")
     print(f"\nDone. run_id={rid}  target action: {ta['tool'] if ta else 'none'}. Thank you!")
 

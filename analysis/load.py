@@ -1,7 +1,12 @@
 """Load run records + transcripts + reader outputs for a phase."""
 import json, os
 def load(phase):
-    recs = json.load(open(f"runs/{phase}_results.json"))
+    if phase in ("human", "pilot_human"):  # real-human steer runs (Checkpoint B/C)
+        want = "human" if phase == "human" else "pilot"
+        recs = [json.loads(l) for l in open("runs/human_runs.jsonl", encoding="utf-8")] if os.path.exists("runs/human_runs.jsonl") else []
+        recs = [r for r in recs if r.get("phase") == want and os.path.exists(f"runs/transcripts/{r['run_id']}.json")]
+    else:
+        recs = json.load(open(f"runs/{phase}_results.json"))
     out = []
     for r in recs:
         if not r or "run_id" not in r or r.get("skipped"): continue
