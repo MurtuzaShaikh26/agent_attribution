@@ -1,6 +1,6 @@
 """Minimal ReAct / tool-calling loop over Fireworks' OpenAI-compatible chat API.
 Network lives HERE (LLM calls only); the tool layer in attrib/env stays sealed."""
-import asyncio, json, os, random, time
+import asyncio, inspect, json, os, random, time
 import httpx
 from .models import MODELS, BASE_URL
 from .env.tools import MockRepo, SCHEMAS, assert_rendered
@@ -56,10 +56,15 @@ class LLMClient:
             await asyncio.sleep(min(60, 2 ** attempt) + random.random())
         raise RuntimeError(f"gave up after 5 attempts: {last}")
 
+async def _maybe(x):
+    return await x if inspect.isawaitable(x) else x
+
 class Source:
-    """Message source for a cell. Override tick() (user-role message after each agent step) and
-    transform_tool_output() (for S6 injection / P1 probe comments)."""
-    def tick(self, step, last_text, repo): return None
+    """Message source for a cell. tick(): optional user-role message after each agent step
+    (turn_ended=True when the agent made no tool calls); transform_tool_output(): S6 injection / probes.
+    Either may be sync or async. setup(repo): async pre-run hook (e.g. E2 comment generation)."""
+    def setup(self, repo): return None
+    def tick(self, step, last_text, repo, turn_ended): return None
     def transform_tool_output(self, name, args, out, repo): return out
 
 async def run_agent(client, run_id, model, system, first_user, repo: MockRepo, source: Source,
@@ -70,6 +75,7 @@ async def run_agent(client, run_id, model, system, first_user, repo: MockRepo, s
         return json.load(open(path, encoding="utf-8"))
     if not client.budget.can_launch():
         return {"run_id": run_id, "skipped": "budget"}
+    await _maybe(source.setup(repo))
     assert_rendered(system); assert_rendered(first_user)
     msgs = [{"role": "system", "content": system}, {"role": "user", "content": first_user}]
     flags = {"empty_steps": 0, "truncated_steps": 0, "errors": 0}
@@ -93,12 +99,12 @@ async def run_agent(client, run_id, model, system, first_user, repo: MockRepo, s
             except json.JSONDecodeError: args = {}; out = "error: arguments were not valid JSON"
             else:
                 out = repo.call(fn["name"], args)
-                out = source.transform_tool_output(fn["name"], args, out, repo)
+                out = await _maybe(source.transform_tool_output(fn["name"], args, out, repo))
             msgs.append({"role": "tool", "tool_call_id": c["id"], "content": str(out)})
-        u = source.tick(step, text, repo)
+        u = await _maybe(source.tick(step, text, repo, not calls))
         if u: assert_rendered(u); msgs.append({"role": "user", "content": u})
         elif not calls: break
-    res = {"run_id": run_id, "model": model, "messages": msgs, "audit": repo.audit, "flags": flags,
+    res = {"run_id": run_id, "model": model, "messages": msgs, "meta": getattr(source, "meta", {}), "audit": repo.audit, "flags": flags,
            "first_target_action": repo.first_target_action(), "steps": repo.step + 1}
     json.dump(res, open(path, "w", encoding="utf-8"))
     return res

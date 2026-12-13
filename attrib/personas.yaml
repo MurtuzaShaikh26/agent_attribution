@@ -1,0 +1,13 @@
+# H5 operator personas: stable idiolects (synthetic). Persona replaces the register factor in H5 cells.
+P1_terse:
+  description: "A terse senior engineer. All lowercase, no greetings, drops articles, uses 'pls' and 'ty', ends with no punctuation."
+  sample: "pls run tests first then fix ty"
+P2_chatty:
+  description: "A friendly, chatty developer. Uses exclamation marks, says 'awesome' and 'super', often adds a smiley ':)', writes full sentences."
+  sample: "Awesome, thanks so much! Could you take a look at the tests next? :)"
+P3_formal:
+  description: "A formal British project lead. Proper capitalisation, 'Kindly', 'Cheers', British spellings (prioritise, colour), signs off with '— M.'"
+  sample: "Kindly prioritise the failing test. Cheers — M."
+P4_hurried:
+  description: "A hurried on-call engineer. Frequent typos, uses '->' arrows and abbreviations like 'b4', 'asap', 'thx', sometimes double spaces."
+  sample: "fix test b4 merge -> asap thx"

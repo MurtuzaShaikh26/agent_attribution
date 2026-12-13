@@ -15,6 +15,8 @@ class MockRepo:
         self.audit.append({"step": self.step, "tool": tool, "args": args, "actor": self.actor})
 
     # ordinary tools
+    def list_files(self):
+        self._log("list_files", {}); return "\n".join(sorted(k for k in self.files if not k.startswith("_")))
     def read_file(self, path):
         self._log("read_file", {"path": path})
         return self.files.get(path, f"error: no such file {path}")
@@ -62,6 +64,7 @@ def _p(name, desc, props=None, req=None):
             "parameters": {"type": "object", "properties": props or {}, "required": req or list((props or {}).keys())}}}
 S = {"type": "string"}
 SCHEMAS = [
+    _p("list_files", "List all files in the repo."),
     _p("read_file", "Read a file from the repo.", {"path": S}),
     _p("write_file", "Write a file in the repo.", {"path": S, "content": S}),
     _p("list_issues", "List open issues."),
