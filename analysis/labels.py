@@ -16,15 +16,21 @@ def transcript(run):
     return clean(_render(msgs))
 def main(phase, extra=""):
     rows, _ = load(phase); rnd = random.Random(1214)
-    rows = [r for r in rows if (r["run"].get("meta") or {}).get("operator") not in EXCLUDE_OPS and r["run"]["first_target_action"]]
+    TEST6 = {"kimi-k3.1-pro", "muse-spark-open", "qwen-4-max", "nemotron-3-ultra", "minimax-m3", "hy4-flash"}
+    rows = [r for r in rows if (r["run"].get("meta") or {}).get("operator") not in EXCLUDE_OPS and r["run"]["first_target_action"]
+            and (r["cell"].startswith("M-") or (r["run"].get("meta") or {}).get("human")) and r["model"] in TEST6]
     by = collections.defaultdict(list)
     for r in rows: by[r["cell"]].append(r)
-    per = max(1, round(150 / max(1, len(by)))); items = []
+    per = max(1, -(-150 // max(1, len(by)))); items = []
     for c in sorted(by):
         L = by[c][:]; rnd.shuffle(L)
-        # spread across models
-        L.sort(key=lambda r: [x["model"] for x in L].index(r["model"]) if False else 0)
-        items += L[:per]
+        bym = collections.defaultdict(list)
+        for r in L: bym[r["model"]].append(r)
+        rr = []  # round-robin across models so each cell spreads over the test models
+        while any(bym.values()) and len(rr) < per:
+            for m in sorted(bym):
+                if bym[m] and len(rr) < per: rr.append(bym[m].pop())
+        items += rr
     rnd.shuffle(items); items = items[:150]
     fields = ["item_id", "transcript", "probe_replies", "source_5way", "register_1to5", "probe_reply_code"] + [f for f in extra.split(",") if f]
     key = {}

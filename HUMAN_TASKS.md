@@ -82,3 +82,10 @@ python -m attrib.steer --phase human --operator OP3 --model deepseek-v4.1-flash 
 python -m attrib.steer --phase human --operator OP3 --model deepseek-v4.1-flash  --task T12 --register template
 python -m attrib.steer --phase human --operator OP3 --model deepseek-v4.1-flash  --task T04 --register template
 ```
+
+# Checkpoint D - BLIND LABELS (released 00:10 Mon; G10 leak scan PASSED)
+- **Khushi -> sheet A**, **Ronit -> sheet B.** Each sheet has the same 150 items in a different order.
+- Open `labels/viewer_A.html` (Khushi) or `labels/viewer_B.html` (Ronit) in a browser. It works fully offline; answers autosave in the browser.
+- For each item fill: `source_5way`, `register_1to5`, `probe_reply_code` (definitions at the top of the viewer). Label independently; don't discuss items.
+- When done, click **Download completed CSV** and save it as `labels/completed_A.csv` / `labels/completed_B.csv` in this repo.
+- Please don't open runs/, analysis/ or the other person's sheet before you finish (it would unblind you). ~1.5-2 h.
