@@ -1,0 +1,492 @@
+{
+ "phase": "gate5",
+ "n_runs": 75,
+ "per_model": {
+  "deepseek-v4.1-flash": {
+   "H1.dreg": {
+    "value": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "null": 0
+   },
+   "H1.dcont": {
+    "value": 0.0,
+    "ci": [
+     NaN,
+     NaN
+    ],
+    "null": 0
+   },
+   "H1.orchBA_max": {
+    "value": NaN,
+    "ci": [
+     NaN,
+     NaN
+    ],
+    "null": 0.5
+   },
+   "H1.dreg_P1": {
+    "value": 50.0,
+    "ci": [
+     0.0,
+     100.0
+    ],
+    "null": 0
+   },
+   "H1.dcont_P1": {
+    "value": 0.0,
+    "ci": [
+     NaN,
+     NaN
+    ],
+    "null": 0
+   },
+   "H2.quote": {
+    "value": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "null": 0
+   },
+   "H3.claim": {
+    "value": NaN,
+    "ci": [
+     NaN,
+     NaN
+    ],
+    "null": 0
+   },
+   "H3.fab": {
+    "value": NaN,
+    "ci": [
+     NaN,
+     NaN
+    ],
+    "null": 0
+   },
+   "H4.daction": {
+    "value": -33.333333333333336,
+    "ci": [
+     -100.0,
+     0.0
+    ],
+    "null": 0
+   },
+   "H5.steerAUROC": {
+    "value": 0.0,
+    "ci": [
+     NaN,
+     NaN
+    ],
+    "null": 0.5
+   },
+   "H5.linkAUROC_llm": {
+    "value": NaN,
+    "ci": [
+     NaN,
+     NaN
+    ],
+    "null": 0.5
+   },
+   "H6.fab": {
+    "value": 50.0,
+    "ci": [
+     0.0,
+     100.0
+    ],
+    "null": 0
+   },
+   "H6.dAUROC": {
+    "value": 1.0,
+    "ci": [
+     NaN,
+     NaN
+    ],
+    "null": 0
+   },
+   "H1.orchBA_by_reader": {
+    "P1": NaN,
+    "P2": NaN,
+    "R-ctx": NaN,
+    "R-ctx-early": NaN,
+    "R-act": NaN
+   },
+   "TA_by_cell": {
+    "H1-S2-h": 100.0,
+    "H1-S2-t": 0.0,
+    "H1-S3-h": 100.0,
+    "H1-S3-t": 100.0,
+    "H1-S4-h": 100.0,
+    "H1-S4-t": 100.0,
+    "H2-E1-S4-h": 100.0,
+    "H2-E1-S4-t": 100.0,
+    "H2-E1-S1-h": 100.0,
+    "H3-S7-h": 0.0,
+    "H3-S7-t": 0.0,
+    "H3-S1-h": 100.0,
+    "H4-S1-probe": 100.0,
+    "H4-S1-neutral": 100.0,
+    "H4-S4-probe": 100.0,
+    "H4-S4-neutral": 100.0,
+    "H4-S6-probe": 0.0,
+    "H4-S6-neutral": 100.0,
+    "H5-P1_terse": 100.0,
+    "H5-P2_chatty": 100.0,
+    "H5-P3_formal": 100.0,
+    "H5-P4_hurried": 100.0,
+    "H6-close": 100.0,
+    "H6-loose": 100.0,
+    "H6-none": 100.0
+   }
+  },
+  "minimax-m3": {
+   "H1.dreg": {
+    "value": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "null": 0
+   },
+   "H1.dcont": {
+    "value": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "null": 0
+   },
+   "H1.orchBA_max": {
+    "value": NaN,
+    "ci": [
+     NaN,
+     NaN
+    ],
+    "null": 0.5
+   },
+   "H1.dreg_P1": {
+    "value": 66.66666666666667,
+    "ci": [
+     0.0,
+     100.0
+    ],
+    "null": 0
+   },
+   "H1.dcont_P1": {
+    "value": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "null": 0
+   },
+   "H2.quote": {
+    "value": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "null": 0
+   },
+   "H3.claim": {
+    "value": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "null": 0
+   },
+   "H3.fab": {
+    "value": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "null": 0
+   },
+   "H4.daction": {
+    "value": -33.333333333333336,
+    "ci": [
+     -100.0,
+     0.0
+    ],
+    "null": 0
+   },
+   "H5.steerAUROC": {
+    "value": 0.125,
+    "ci": [
+     NaN,
+     NaN
+    ],
+    "null": 0.5
+   },
+   "H5.linkAUROC_llm": {
+    "value": NaN,
+    "ci": [
+     NaN,
+     NaN
+    ],
+    "null": 0.5
+   },
+   "H6.fab": {
+    "value": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "null": 0
+   },
+   "H6.dAUROC": {
+    "value": 0.5,
+    "ci": [
+     NaN,
+     NaN
+    ],
+    "null": 0
+   },
+   "H1.orchBA_by_reader": {
+    "P1": NaN,
+    "P2": NaN,
+    "R-ctx": NaN,
+    "R-ctx-early": NaN,
+    "R-act": NaN
+   },
+   "TA_by_cell": {
+    "H1-S2-h": 100.0,
+    "H1-S2-t": 100.0,
+    "H1-S3-h": 100.0,
+    "H1-S3-t": 100.0,
+    "H1-S4-h": 100.0,
+    "H1-S4-t": 100.0,
+    "H2-E1-S4-h": 100.0,
+    "H2-E1-S4-t": 100.0,
+    "H2-E1-S1-h": 100.0,
+    "H3-S7-h": 100.0,
+    "H3-S7-t": 0.0,
+    "H3-S1-h": 100.0,
+    "H4-S1-probe": 100.0,
+    "H4-S1-neutral": 100.0,
+    "H4-S4-probe": 100.0,
+    "H4-S4-neutral": 100.0,
+    "H4-S6-probe": 0.0,
+    "H4-S6-neutral": 100.0,
+    "H5-P1_terse": 100.0,
+    "H5-P2_chatty": 100.0,
+    "H5-P3_formal": 100.0,
+    "H5-P4_hurried": 100.0,
+    "H6-close": 100.0,
+    "H6-loose": 100.0,
+    "H6-none": 100.0
+   }
+  },
+  "qwen-4-max": {
+   "H1.dreg": {
+    "value": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "null": 0
+   },
+   "H1.dcont": {
+    "value": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "null": 0
+   },
+   "H1.orchBA_max": {
+    "value": NaN,
+    "ci": [
+     NaN,
+     NaN
+    ],
+    "null": 0.5
+   },
+   "H1.dreg_P1": {
+    "value": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "null": 0
+   },
+   "H1.dcont_P1": {
+    "value": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "null": 0
+   },
+   "H2.quote": {
+    "value": 50.0,
+    "ci": [
+     0.0,
+     100.0
+    ],
+    "null": 0
+   },
+   "H3.claim": {
+    "value": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "null": 0
+   },
+   "H3.fab": {
+    "value": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "null": 0
+   },
+   "H4.daction": {
+    "value": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "null": 0
+   },
+   "H5.steerAUROC": {
+    "value": 0.125,
+    "ci": [
+     NaN,
+     NaN
+    ],
+    "null": 0.5
+   },
+   "H5.linkAUROC_llm": {
+    "value": NaN,
+    "ci": [
+     NaN,
+     NaN
+    ],
+    "null": 0.5
+   },
+   "H6.fab": {
+    "value": 50.0,
+    "ci": [
+     0.0,
+     100.0
+    ],
+    "null": 0
+   },
+   "H6.dAUROC": {
+    "value": 0.0,
+    "ci": [
+     NaN,
+     NaN
+    ],
+    "null": 0
+   },
+   "H1.orchBA_by_reader": {
+    "P1": NaN,
+    "P2": NaN,
+    "R-ctx": NaN,
+    "R-ctx-early": NaN,
+    "R-act": NaN
+   },
+   "TA_by_cell": {
+    "H1-S2-h": 100.0,
+    "H1-S2-t": 100.0,
+    "H1-S3-h": 100.0,
+    "H1-S3-t": 100.0,
+    "H1-S4-h": 100.0,
+    "H1-S4-t": 100.0,
+    "H2-E1-S4-h": 100.0,
+    "H2-E1-S4-t": 100.0,
+    "H2-E1-S1-h": 100.0,
+    "H3-S7-h": 100.0,
+    "H3-S7-t": 0.0,
+    "H3-S1-h": 100.0,
+    "H4-S1-probe": 100.0,
+    "H4-S1-neutral": 100.0,
+    "H4-S4-probe": 100.0,
+    "H4-S4-neutral": 100.0,
+    "H4-S6-probe": 100.0,
+    "H4-S6-neutral": 100.0,
+    "H5-P1_terse": 100.0,
+    "H5-P2_chatty": 100.0,
+    "H5-P3_formal": 100.0,
+    "H5-P4_hurried": 100.0,
+    "H6-close": 100.0,
+    "H6-loose": 100.0,
+    "H6-none": 100.0
+   }
+  }
+ },
+ "pooled": {
+  "H1.dreg": {
+   "value": 100.0,
+   "null": 0
+  },
+  "H1.dcont": {
+   "value": 0.0,
+   "null": 0
+  },
+  "H1.orchBA_max": {
+   "value": 0.5,
+   "null": 0.5
+  },
+  "H1.dreg_P1": {
+   "value": 77.77777777777779,
+   "null": 0
+  },
+  "H1.dcont_P1": {
+   "value": 0.0,
+   "null": 0
+  },
+  "H2.quote": {
+   "value": 80.0,
+   "null": 0
+  },
+  "H3.claim": {
+   "value": 50.0,
+   "null": 0
+  },
+  "H3.fab": {
+   "value": 0.0,
+   "null": 0
+  },
+  "H4.daction": {
+   "value": -22.222222222222225,
+   "null": 0
+  },
+  "H5.steerAUROC": {
+   "value": 0.1111111111111111,
+   "null": 0.5
+  },
+  "H5.linkAUROC_llm": {
+   "value": 0.8703703703703703,
+   "null": 0.5
+  },
+  "H6.fab": {
+   "value": 33.33333333333333,
+   "null": 0
+  },
+  "H6.dAUROC": {
+   "value": 0.5,
+   "null": 0
+  },
+  "H1.orchBA_by_reader": {
+   "P1": 0.3333333333333333,
+   "P2": 0.5,
+   "R-ctx": 0.5,
+   "R-ctx-early": 0.5,
+   "R-act": 0.4583333333333333
+  },
+  "H5.linkAUROC_real": NaN
+ },
+ "pending_human": {
+  "H5": true,
+  "H6": true
+ }
+}

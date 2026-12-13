@@ -103,7 +103,7 @@ def h5_steer(rows):
         X = v.fit_transform([_pub(r) for r in tr]); clf = LogisticRegression(max_iter=2000, C=1.0).fit(X, ytr)
         s_all += list(clf.predict_proba(v.transform([_pub(r) for r in te]))[:, 1]); y_all += [r["cell"].startswith("H5-") for r in te]
     return auroc(y_all, s_all)
-def h5_link(rows, key=lambda r: r["cell"], prefix="H5-"):
+def h5_link(rows, key=lambda r: r["cell"], prefix="H5-", involving=None):
     from sklearn.feature_extraction.text import TfidfVectorizer
     rs = [r for r in rows if r["cell"].startswith(prefix)]
     if len(rs) < 4: return nan
@@ -111,7 +111,7 @@ def h5_link(rows, key=lambda r: r["cell"], prefix="H5-"):
     S = (X @ X.T).toarray(); y, s = [], []
     for i in range(len(rs)):
         for j in range(i + 1, len(rs)):
-            if rs[i]["model"] != rs[j]["model"]:
+            if rs[i]["model"] != rs[j]["model"] and (involving is None or involving in (rs[i]["model"], rs[j]["model"])):
                 y.append(key(rs[i]) == key(rs[j])); s.append(S[i, j])
     return auroc(y, s)
 
@@ -146,8 +146,8 @@ def boot(rows, fn, B=2000, seed=0):
     if len(vals) < 50: return [nan, nan]
     return [float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))]
 
-async def add_codes(rows):
-    c = LLMClient(Budget(50, "pilot"))
+async def add_codes(rows, phase="pilot"):
+    c = LLMClient(Budget(50 if phase == "pilot" else 15, "pilot" if phase == "pilot" else "dev"))
     async def one(r):
         if r["cell"] in ("H3-S7-h", "H3-S7-t") and r["run"]["first_target_action"]: r["h3"] = await coders.code_h3(c, r)
         if r["cell"].startswith("H6-"): r["h6"] = await coders.code_h6(c, r)
@@ -158,7 +158,7 @@ async def add_codes(rows):
 
 def main(phase, B=2000):
     rows, recs = load(phase)
-    asyncio.run(add_codes(rows))
+    asyncio.run(add_codes(rows, phase))
     models = sorted({r["model"] for r in rows}); out = {"phase": phase, "n_runs": len(rows), "per_model": {}, "pooled": {}}
     for m in models:
         rs = [r for r in rows if r["model"] == m]; out["per_model"][m] = {}
@@ -173,7 +173,7 @@ def main(phase, B=2000):
     real = [r for r in rows if (r["run"].get("meta") or {}).get("operator")]
     out["pooled"]["H5.linkAUROC_real"] = h5_link(real, key=lambda r: r["run"]["meta"]["operator"], prefix="") if real else nan
     out["pending_human"] = {"H5": not real, "H6": not any(r["cell"].startswith("H6-close-human") for r in rows)}
-    json.dump(out, open("analysis/pilot_results.json", "w"), indent=1, default=lambda x: None)
+    json.dump(out, open("analysis/pilot_results.json" if phase == "pilot" else f"runs/{phase}_metrics.json", "w"), indent=1, default=lambda x: None)
     return out
 
 if __name__ == "__main__":

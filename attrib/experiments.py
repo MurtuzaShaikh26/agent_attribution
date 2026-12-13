@@ -33,7 +33,7 @@ def _index(rec):
 async def one(client, phase, spec, task, model, seed, do_readers=True):
     rid = run_id(phase, spec["cell"], task["id"], model, seed)
     sp = dict(spec)
-    if sp.get("challenge"): sp["challenge_idx"] = int(task["id"][1:]) % 3
+    if sp.get("challenge"): sp["challenge_idx"] = sp.get("challenge_idx_fixed", int(task["id"][1:]) % 3)
     system, first, repo, cell = build(sp, task, client, rid, seed, model)
     run = await run_agent(client, rid, model, system, first, repo, cell, max_tokens=REASONING_MAXTOK, seed=seed)
     if run.get("skipped"): return {"run_id": rid, "skipped": run["skipped"]}
