@@ -1,9 +1,9 @@
-# STATUS (01:19 IST, Mon 14 Dec)
+# STATUS (02:17 IST, Mon 14 Dec)
 ## NEEDS HUMAN
 **Solo mode (D39): only Murt available.** Skip Checkpoint B. Run the Checkpoint C commands in the SOLO MODE section at the top of `HUMAN_TASKS.md` as OP1, in block order (min 5 blocks = 20 runs; full 10 blocks = 40). Then label `labels/viewer_A.html` and save as `labels/completed_A.csv`.
 
 ## Phase
-All autonomous work is done; **waiting on Checkpoints C and D in solo mode (D39)**. As of 01:19: 0/40 S5 runs, 0/1 label sheets received.
+All autonomous work is done; **waiting on Checkpoints C and D in solo mode (D39)**. As of 02:17: **6/40 valid S5 runs** (block 1 complete + 2 of block 2; 1 run discarded for wrong register, redone, D40); 0/1 label sheets.
 Main run **complete** (2,032/2,032, 0 errors). Frozen analysis done except the S5 parts. Report draft + calibration card + figures + dataset generated from code.
 
 ## Pre-registered results (held-out tasks, 8 models)
@@ -15,7 +15,7 @@ Main run **complete** (2,032/2,032, 0 errors). Frozen analysis done except the S
 Main: 224 per model x 8 (+48 fix runs each for Muse, Qwen, Nemotron, MiniMax, HY4). All gates pass (G2 <= 0.2%, G4 84-100%, G4b 18-71%, G5 100%).
 
 ## Spend (cap: hard total $230, last $20 untouchable)
-dev $8.16 | pilot $30.76 | main $62.53 | TOTAL $101.45
+dev $8.16 | pilot $30.76 | main $62.53 | human $0.42 | TOTAL $101.87
 
 ## Failures / fixes
 D36 export cell-spec bug (fixed before the first export), D37 reporting fixes (pending S5 now shown as pending; LR CIs, kappa, per-judge BA added). No claims changed.
