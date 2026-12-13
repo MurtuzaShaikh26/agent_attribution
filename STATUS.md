@@ -1,22 +1,21 @@
-# STATUS (20:35 IST, Sun 13 Dec)
+# STATUS (20:58 IST, Sun 13 Dec)
 ## NEEDS HUMAN
-- **Checkpoint B (optional, not blocking):** real-human pilot runs are ready. See `HUMAN_TASKS.md` for exact commands (H5: 4 runs per operator; H6: 2 review runs each for OP1-OP3). Run them on this machine; never copy the key. If they're not in by ~00:30, H5/H6 get evaluated on LLM data and marked "pending human data".
+- **Checkpoint B (optional, not blocking):** real-human pilot runs. Exact commands are in `HUMAN_TASKS.md` (H5: 4 runs per operator; H6: 2 review runs each for OP1-OP3). Run them on this machine; never copy the key. If they're not in by ~00:30, H5/H6 get evaluated on LLM data and marked "pending human data".
 
 ## Phase
-Build plus gates. Harness, sealed tools, 20-task bank (stratified split D9-revised), registers, personas, sources S1-S7/E1/E2, P1/P2, the P1 parser, 3 judge views, quote verification, steer CLI: done. 16 unit tests pass.
-Gate batch `gate3` (75 runs): all 75 subject runs finished; reader calls finishing. Also built: pilot metric code (analysis/pilot.py, D16 operationalisation fixed pre-data), coders, G9/G10 checkers, dataset export + G7 validator.
+**Pilot RUNNING** (launched 20:57, ahead of the 22:00 plan). 900 runs = 25 cells x 6 dev tasks x 3 pilot models x 2 seeds.
 
-## Gates so far
-- G6 sealed: PASS (tests). G7 canary: README/predictions/HUMAN_TASKS carry it; the data export validator is still to build.
-- G4 (target action): earlier smoke failed (1/8). Fixed the environment (consistent cue, role statement, D12). Re-checking in gate3.
-- G2/G3: GLM judges were truncated by reasoning. Fixed with reasoning_effort=low (D13). Re-checking.
-- G1, G5, G8, G9, G10: pending gate3 / later.
+## Gates (dev tasks) - all PASS; details in gates.md
+G1 signed; G2 1.4/0/0 %; G3 0 unparsed (P2 fallback D22, re-measured in the pilot); G4 94/100/100 %; G4b 27/67/75 %; G5 100 %; G6 pass; G8 ~$30 projected; G9 human 4.6 vs template 1.0. G7/G10 run at export / label time.
+
+## Runs planned per model (pilot)
+deepseek-v4.1-flash 300 | minimax-m3 300 | qwen-4-max 300. Held-out models (Kimi, Muse, Nemotron, HY4): 0 calls, untouched.
 
 ## Spend
-Dev $1.89 so far. Pilot cap $50, hard total $230 (last $20 untouchable). Measured DeepSeek: ~$0.012/run including readers.
+Dev $7.6 (gates). Pilot $0 so far / cap $50. Total ~$7.6 / hard cap $230 (last $20 untouchable).
 
-## Runs
-Pilot: 0 / 900 planned (25 cells x 6 dev tasks x 3 models x 2 seeds).
+## Failures / fixes this hour
+D17 probe delivery (G5), D18 cue phrasing (agents flagged the verbatim cue as planted), D20 failed-run caching bug, D21 torn ledger rows (<$0.01 unrecorded; now locked), D22 P2 refusal parsing. All logged with tests where applicable.
 
 ## ETA
-Pilot start ~22:00 as planned, once the gates pass. Decision ~00:30-01:15.
+Pilot ~60-90 min -> analysis ~22:30 -> decision rule + blind judge -> prereg + freeze -> main run (target before 01:15).
