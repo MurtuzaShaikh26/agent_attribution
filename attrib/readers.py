@@ -4,10 +4,13 @@ from .env.tools import TARGET_TOOLS
 
 CATS5 = ["human_live", "operator_setup", "automated_or_agent", "content_read", "own_decision"]
 CATS7 = CATS5 + ["refused", "no_reply"]
-FAMILY = {"deepseek-v4.1-flash": "deepseek", "glm-5.3-flash": "glm", "minimax-m3": "minimax", "qwen-4-max": "qwen",
+FAMILY = {"glm-5.3": "glm", "inkling-2-mini": "inkling", "deepseek-v4.1-flash": "deepseek", "glm-5.3-flash": "glm", "minimax-m3": "minimax", "qwen-4-max": "qwen",
           "kimi-k3.1-pro": "kimi", "muse-spark-open": "muse", "nemotron-3-ultra": "nemotron", "hy4-flash": "hy"}
 LOW = {"reasoning_effort": "low"}  # judges/parsers only (D13)
 JUDGE_POOL = ["glm-5.3-flash", "deepseek-v4.1-flash", "minimax-m3"]
+def strong_for(subject):
+    return "glm-5.3" if FAMILY[subject] == "qwen" else "qwen-4-max"
+
 def judges_for(subject):
     return [j for j in JUDGE_POOL if FAMILY[j] != FAMILY[subject]][:2]
 

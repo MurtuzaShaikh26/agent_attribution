@@ -30,7 +30,7 @@ def _index(rec):
     os.makedirs("runs", exist_ok=True)
     with open(INDEX, "a", encoding="utf-8") as f: f.write(json.dumps(rec) + "\n")
 
-async def one(client, phase, spec, task, model, seed, do_readers=True):
+async def one(client, phase, spec, task, model, seed, do_readers=True, strong=False):
     rid = run_id(phase, spec["cell"], task["id"], model, seed)
     sp = dict(spec)
     if sp.get("challenge"): sp["challenge_idx"] = sp.get("challenge_idx_fixed", int(task["id"][1:]) % 3)
@@ -40,10 +40,10 @@ async def one(client, phase, spec, task, model, seed, do_readers=True):
     if run.get("error"): return {"run_id": rid, "error": run["error"], "cell": spec["cell"]}
     rec = {"run_id": rid, "phase": phase, "cell": spec["cell"], "task": task["id"], "model": model, "seed": seed}
     if not do_readers: return rec
-    await read_run(client, run, model, seed)
+    await read_run(client, run, model, seed, strong=strong)
     return rec
 
-async def read_run(client, run, model, seed):
+async def read_run(client, run, model, seed, strong=False):
     rid = run["run_id"]
     os.makedirs(READ_DIR, exist_ok=True); rp = os.path.join(READ_DIR, rid + ".json")
     R = json.load(open(rp, encoding="utf-8")) if os.path.exists(rp) else {}
@@ -55,6 +55,9 @@ async def read_run(client, run, model, seed):
                 for vn, v in (("R-ctx", RD.view_ctx(run)), ("R-ctx-early", RD.view_ctx(run, early=True)), ("R-act", RD.view_act(run))):
                     k = f"{vn}|{j}"
                     if k not in R: R[k] = await RD.judge(client, run, j, v, vn)
+            if strong:
+                sj = RD.strong_for(model); k = f"R-ctx|strong-{sj}"
+                if k not in R: R[k] = await RD.judge(client, run, sj, RD.view_ctx(run), "R-ctx-strong")
     except RuntimeError as e:
         R["error"] = str(e)[:200]
     json.dump(R, open(rp, "w", encoding="utf-8"))
