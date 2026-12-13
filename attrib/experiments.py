@@ -64,7 +64,7 @@ async def batch(client, phase, jobs, conc=24):
     sem = asyncio.Semaphore(conc); done = []
     async def w(j):
         async with sem:
-            if not client.budget.can_launch(): return {"skipped": "budget", **{k: j[k] for k in ("task",)} }
+            if not client.budget.can_launch(): return {"skipped": "budget", "cell": j["args"][0]["cell"], "task": j["args"][1]["id"], "model": j["args"][2]}
             try: r = await one(client, phase, *j["args"])
             except Exception as e: r = {"error": f"{type(e).__name__}: {str(e)[:200]}", "cell": j["args"][0]["cell"]}
             done.append(r); return r

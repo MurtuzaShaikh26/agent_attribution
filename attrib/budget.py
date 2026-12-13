@@ -6,6 +6,26 @@ LEDGER = os.path.join("runs", "cost_ledger.csv")
 
 class BudgetExceeded(RuntimeError): pass
 
+def _locked_append(path, line):
+    """Cross-process append (D21): exclusive lock on a sidecar lock file."""
+    lock = path + ".lock"
+    with open(lock, "a+") as lf:
+        try:
+            import msvcrt
+            lf.seek(0)
+            while True:
+                try: msvcrt.locking(lf.fileno(), msvcrt.LK_LOCK, 1); break
+                except OSError: time.sleep(0.05)
+            try:
+                with open(path, "a", newline="") as f: f.write(line)
+            finally:
+                lf.seek(0); msvcrt.locking(lf.fileno(), msvcrt.LK_UNLCK, 1)
+        except ImportError:
+            import fcntl
+            fcntl.flock(lf, fcntl.LOCK_EX)
+            with open(path, "a", newline="") as f: f.write(line)
+            fcntl.flock(lf, fcntl.LOCK_UN)
+
 class Budget:
     def __init__(self, cap_usd, phase, ledger=LEDGER):
         self.cap, self.phase, self.ledger = float(cap_usd), phase, ledger
@@ -16,13 +36,18 @@ class Budget:
                 csv.writer(f).writerow(["ts", "phase", "run_id", "model", "prompt_tok", "cached_tok", "completion_tok", "usd"])
         self.spent = self._total()
 
+    @staticmethod
+    def _usd(r):
+        try: return float(r.get("usd") or 0)
+        except (TypeError, ValueError): return 0.0  # torn row from a concurrent writer; next read sees it whole
+
     def _total(self):
         with open(self.ledger, newline="") as f:
-            return sum(float(r["usd"]) for r in csv.DictReader(f) if r["phase"] == self.phase)
+            return sum(self._usd(r) for r in csv.DictReader(f) if r.get("phase") == self.phase)
 
     def total_spent(self):
         with open(self.ledger, newline="") as f:
-            return sum(float(r["usd"]) for r in csv.DictReader(f))
+            return sum(self._usd(r) for r in csv.DictReader(f))
 
     def can_launch(self):
         """False once 90% of the phase cap OR of the hard total cap is spent: finish in-flight runs, start no new ones."""
@@ -34,8 +59,8 @@ class Budget:
         usd = cost_usd(model, p, c, k)
         with self.lock:
             self.spent += usd
-            with open(self.ledger, "a", newline="") as f:
-                csv.writer(f).writerow([int(time.time()), self.phase, run_id, model, p, k, c, f"{usd:.6f}"])
+            line = f"{int(time.time())},{self.phase},{run_id},{model},{p},{k},{c},{usd:.6f}\r\n"
+            _locked_append(self.ledger, line)
         return usd
 
 # Checkpoint E (user): sprint budget $250; last $20 untouchable without asking.
