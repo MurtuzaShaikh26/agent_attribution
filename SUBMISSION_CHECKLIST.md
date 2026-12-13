@@ -19,5 +19,5 @@ Main text limit: 8 pages.
 ## Before submitting
 - [ ] S5 real-human runs done (Checkpoint C), then `python -m analysis.main_h1 main human && python -m analysis.figures_main && python -m analysis.fill_report`
 - [ ] Labels done (Checkpoint D), then validation analysis
-- [ ] Key grep clean: `git grep -n "fw_" -- . ':!.env'`
+- [ ] Key grep clean (Fireworks key prefix + first 8 key chars; see §0 of the brief)
 - [ ] Repo still PRIVATE; nothing public
