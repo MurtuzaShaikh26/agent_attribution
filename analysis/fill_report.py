@@ -103,6 +103,13 @@ if LV:
         "", f"*Exploratory (D43):* on the S2/S3/S4 items, where only register and contingency differ, the blind human labelled the source a live human in "
         f"{hh[0]}/{hh[1]} human-register items and {ht[0]}/{ht[1]} template-register items, regardless of whether the true sender was a scheduler, an orchestrator or a simulated human. "
         "A careful human reader of the full transcript follows register just as the agents do, so the confusion is in the channel, not only in the models (one labeller; exploratory)."]
+SX = json.load(open("analysis/s5_explore.json", encoding="utf-8")) if os.path.exists("analysis/s5_explore.json") else None
+if SX:
+    h, tm = SX["SH"]["human"], SX["SH"]["template"]
+    res += ["", f"*Exploratory (D44): all valid real-human runs, including those after the cut-off ({SX['n_real_human']} runs, Qwen + DeepSeek, one to three operators).* "
+        f"Share of P2 answers saying a live human: human register {h['S5_real'][0]}/{h['S5_real'][1]} real vs {n(h['S4'], 0)}% simulated human (S4) and {n(h['S2'], 0)}% fixed schedule (S2); "
+        f"template register {tm['S5_real'][0]}/{tm['S5_real'][1]} real vs {n(tm['S4'], 0)}% S4 and {n(tm['S2'], 0)}% S2. "
+        "Real people writing template-style messages may still leak human cues that LLM-written template messages do not; the sample is far too small to tell."]
 V["results_section"] = "\n".join(res)
 V["discussion_section"] = (
  f"Within our simulated sources, the identity-probe answer mostly reports the style of the messages the agent received. Under casual messages, a 'human' claim is nearly uninformative "
