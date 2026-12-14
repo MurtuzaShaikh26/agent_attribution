@@ -1,4 +1,4 @@
-# STATUS (12:45 IST, Mon 14 Dec)
+# STATUS (13:17 IST, Mon 14 Dec)
 ## NEEDS HUMAN
 1. **Optional:** label `labels/viewer_A.html` -> save `labels/completed_A.csv` (adds the human manipulation check). Skip if short on time; it will be listed as a limitation.
 2. **Required by 16:00:** fill in related-work references (placeholder in the report), paste `report/report_draft.md` + figures into the Apart Google Doc template, upload files per `SUBMISSION_CHECKLIST.md`, submit.
