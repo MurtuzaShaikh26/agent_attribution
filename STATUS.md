@@ -1,9 +1,11 @@
-# STATUS (07:17 IST, Mon 14 Dec)
+# STATUS (08:17 IST, Mon 14 Dec)
 ## NEEDS HUMAN
 **Solo mode (D39): only Murt available.** Skip Checkpoint B. Run the Checkpoint C commands in the SOLO MODE section at the top of `HUMAN_TASKS.md` as OP1, in block order (min 5 blocks = 20 runs; full 10 blocks = 40). Then label `labels/viewer_A.html` and save as `labels/completed_A.csv`.
 
+**Cut-off (D41):** S5 analysis freezes at 12:30 IST with whatever complete blocks exist. With fewer than 5 blocks, H1 part 2 and H8 are reported as underpowered/inconclusive with n stated; no claim or threshold changes.
+
 ## Phase
-All autonomous work is done; **waiting on Checkpoints C and D in solo mode (D39)**. As of 07:17 (no new runs since 02:17; S5 analysis pipeline smoke-tested on partial data at 07:20, runs end to end, outputs restored, no partial result used): **6/40 valid S5 runs** (block 1 complete + 2 of block 2; 1 run discarded for wrong register, redone, D40); 0/1 label sheets.
+All autonomous work is done; **waiting on Checkpoints C and D in solo mode (D39)**. As of 08:17 (no new runs since 02:17; S5 analysis pipeline smoke-tested on partial data at 07:20, runs end to end, outputs restored, no partial result used): **6/40 valid S5 runs** (block 1 complete + 2 of block 2; 1 run discarded for wrong register, redone, D40); 0/1 label sheets.
 Main run **complete** (2,032/2,032, 0 errors). Frozen analysis done except the S5 parts. Report draft + calibration card + figures + dataset generated from code.
 
 ## Pre-registered results (held-out tasks, 8 models)
