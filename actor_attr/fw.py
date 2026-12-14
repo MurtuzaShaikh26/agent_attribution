@@ -7,7 +7,7 @@ from attrib.models import MODELS, BASE_URL, cost_usd
 
 LEDGER = os.path.join("actor_runs", "cost_ledger.csv")
 MAIN_LEDGER = os.environ.get("MAIN_LEDGER", os.path.join("..", "Agent Attribution", "runs", "cost_ledger.csv"))
-CAP, JOINT_CAP = 20.0, 245.0
+CAP, JOINT_CAP = float(os.environ.get("ACTOR_CAP", "20")), 245.0
 _lock = threading.Lock()
 
 def _key():
