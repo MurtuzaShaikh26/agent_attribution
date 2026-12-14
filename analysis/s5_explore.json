@@ -1,5 +1,6 @@
 {
  "n_real_human": 6,
+ "n_operators": 1,
  "n_by_phase": {
   "human": 6,
   "human_x": 0

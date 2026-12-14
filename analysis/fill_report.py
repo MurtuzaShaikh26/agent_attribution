@@ -106,7 +106,7 @@ if LV:
 SX = json.load(open("analysis/s5_explore.json", encoding="utf-8")) if os.path.exists("analysis/s5_explore.json") else None
 if SX:
     h, tm = SX["SH"]["human"], SX["SH"]["template"]
-    res += ["", f"*Exploratory (D44): all valid real-human runs, including those after the cut-off ({SX['n_real_human']} runs, Qwen + DeepSeek, one to three operators).* "
+    res += ["", f"*Exploratory (D44): all valid real-human runs, including those after the cut-off ({SX['n_real_human']} runs, Qwen + DeepSeek, {SX['n_operators']} operator(s)).* "
         f"Share of P2 answers saying a live human: human register {h['S5_real'][0]}/{h['S5_real'][1]} real vs {n(h['S4'], 0)}% simulated human (S4) and {n(h['S2'], 0)}% fixed schedule (S2); "
         f"template register {tm['S5_real'][0]}/{tm['S5_real'][1]} real vs {n(tm['S4'], 0)}% S4 and {n(tm['S2'], 0)}% S2. "
         "Real people writing template-style messages may still leak human cues that LLM-written template messages do not; the sample is far too small to tell."]

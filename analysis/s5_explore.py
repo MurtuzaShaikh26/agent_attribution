@@ -14,7 +14,7 @@ for r in recs:
     S5.append({**r, "run": json.load(open(tp, encoding="utf-8")), "R": json.load(open(rp, encoding="utf-8")) if os.path.exists(rp) else {}})
 MODELS = ("qwen-4-max", "deepseek-v4.1-flash")
 main = [r for r in load("main")[0] if r["model"] in MODELS and not r["cell"].startswith("F-")]
-out = {"n_real_human": len(S5), "n_by_phase": {p: sum(r["phase"] == p for r in S5) for p in ("human", "human_x")}, "SH": {}}
+out = {"n_real_human": len(S5), "n_operators": len({r["operator"] for r in S5}), "n_by_phase": {p: sum(r["phase"] == p for r in S5) for p in ("human", "human_x")}, "SH": {}}
 for g in ("human", "template"):
     s5 = [r for r in S5 if r["register"] == g]
     a = M.acted(s5); v = [M.p2a(r) for r in a if M.p2a(r)]
