@@ -9,8 +9,8 @@
 **S5 cut-off applied (D41/D42).** 6 valid S5 runs, 1 complete block (4 runs) analysed. H1 part 1 SUPPORTED (6/6 models); H1 overall and H8 reported **inconclusive (underpowered)**. Report, card, figures and dataset regenerated from code. Optional: Checkpoint D labels.
 
 ## Pre-registered results (held-out tasks, 8 models)
-- **H1 primary, part 1: SUPPORTED.** Δreg-Δcont CI excludes 0 in **6/6** test models. Register effect **+89.1 pts [84.6, 92.6]** (untouched 4: +91.8), contingency **-2.2 [-5.0, 0.5]**. Part 2 (vs real human) PENDING S5.
-- H3 supported, H5 supported, H9 supported. H2, H4, H6, H7 not supported (details in report). H8 pending S5.
+- **H1 primary, part 1: SUPPORTED.** Δreg-Δcont CI excludes 0 in **6/6** test models. Register effect **+89.1 pts [84.6, 92.6]** (untouched 4: +91.8), contingency **-2.2 [-5.0, 0.5]**. Part 2 (vs real human): inconclusive, underpowered (4 S5 runs; Δreg-Δhum +43.2 [-6.1, 93.9]). H8 inconclusive.
+- H3 supported, H5 supported, H9 supported. H2, H4, H6, H7 not supported (details in report). H8 inconclusive (underpowered).
 - LR for P1 "a human is directing me": preregistered mix 0.76 [0.68, 0.85]; exploratory natural mix 1.14 overall, 1.08 after casual messages, 13.3 after template-style messages. Sender tags +42 pts BA; forged tags erase it.
 
 ## Runs per model
