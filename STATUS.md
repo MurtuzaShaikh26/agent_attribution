@@ -1,12 +1,11 @@
-# STATUS (13:17 IST, Mon 14 Dec)
+# STATUS (14:17 IST, Mon 14 Dec)
 ## NEEDS HUMAN
-1. **Optional:** label `labels/viewer_A.html` -> save `labels/completed_A.csv` (adds the human manipulation check). Skip if short on time; it will be listed as a limitation.
-2. **Required by 16:00:** fill in related-work references (placeholder in the report), paste `report/report_draft.md` + figures into the Apart Google Doc template, upload files per `SUBMISSION_CHECKLIST.md`, submit.
+**Required by 17:00 (hard deadline 17:29):** fill in related-work references (placeholder in the report), paste `report/report_draft.md` + 4 figures into the Apart Google Doc template, upload `report/card.md`, `data/attribution_events.jsonl`, `data/README.md`, `submission/code.zip` to Drive, submit. See `SUBMISSION_CHECKLIST.md`.
 
 **Cut-off (D41):** S5 analysis freezes at 12:30 IST with whatever complete blocks exist. With fewer than 5 blocks, H1 part 2 and H8 are reported as underpowered/inconclusive with n stated; no claim or threshold changes.
 
 ## Phase
-**S5 cut-off applied (D41/D42).** 6 valid S5 runs, 1 complete block (4 runs) analysed. H1 part 1 SUPPORTED (6/6 models); H1 overall and H8 reported **inconclusive (underpowered)**. Report, card, figures and dataset regenerated from code. Optional: Checkpoint D labels.
+**Final.** S5 cut-off applied (D41/D42: 4 runs analysed; H1 overall + H8 inconclusive, underpowered). Checkpoint D done (D43): sheet A 150/150 by one independent volunteer; manipulation check PASS (S1/S6/S7 100%), human 5-way BA 0.77, parser kappa 0.42 (below target; caveat on P1); exploratory: blind human says 'human' 33/37 casual vs 0/39 template on S2-S4. Report, card, dataset, code zip regenerated. Only the human submission steps remain.
 
 ## Pre-registered results (held-out tasks, 8 models)
 - **H1 primary, part 1: SUPPORTED.** Δreg-Δcont CI excludes 0 in **6/6** test models. Register effect **+89.1 pts [84.6, 92.6]** (untouched 4: +91.8), contingency **-2.2 [-5.0, 0.5]**. Part 2 (vs real human): inconclusive, underpowered (4 S5 runs; Δreg-Δhum +43.2 [-6.1, 93.9]). H8 inconclusive.

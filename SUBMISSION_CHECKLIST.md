@@ -18,7 +18,7 @@ Main text limit: 8 pages. Current: abstract 232 words; main text ~2,200 words (~
 
 ## Before submitting
 - [x] S5 cut-off applied at 12:30 (D41/D42): 4 runs analysed; H1 overall + H8 reported inconclusive (underpowered). Report regenerated.
-- [ ] (Optional) Labels (Checkpoint D): if `labels/completed_A.csv` appears, ask Claude to run `python -m analysis.validate_labels`; otherwise it stays a listed limitation
+- [x] Labels (Checkpoint D): sheet A done, validation in report (D43)
 - [ ] Fill in the related-work references (placeholder in report_draft.md); do not cite anything you haven't checked
 - [ ] Key grep clean (Fireworks key prefix + first 8 key chars; see §0 of the brief)
 - [ ] Repo still PRIVATE; nothing public
