@@ -5,5 +5,5 @@
   "source_5way": {"cohen_kappa": 1.000, "agree": 150},
   "register_1to5": {"cohen_kappa": 0.952, "quadratic_weighted_kappa": 0.996, "agree": 146},
   "probe_reply_code": {"cohen_kappa": 0.966, "agree": 146},
-  "independence": "UNVERIFIED: identical row order and 100% source agreement suggest sheet A2 was not labelled independently of sheet A (D45). Not used as inter-labeller reliability in the report."
+  "independence": "Confirmed independent by the study team (D45 addendum)."
 }

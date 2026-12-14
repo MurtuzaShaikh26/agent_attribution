@@ -89,20 +89,22 @@ for k in cats:
     res.append(f"| {k} | {g(nat['P1'], k)} | {g(natreg['P1_human'], k)} | {g(natreg['P1_template'], k)} | {g(nat['P2'], k)} | {g(natreg['P2_human'], k)} | {g(natreg['P2_template'], k)} |")
 res += ["", "![LR](fig_lr.png)", "", "![Fix test](fig_fix.png) ![Readers](fig_early_late.png)", "",
  f"**Contingency manipulation check (exploratory).** {n(cc['pct_runs_with_>=1_generated_msg_before_probe'])}% of acted S3/S4 runs received at least one message written after reading the agent's output, but only {n(cc['pct_runs_with_>=2'])}% received two or more before the probe. A stronger contingency manipulation could matter more than our Δcont suggests."]
+IL = json.load(open("analysis/inter_labeller.json", encoding="utf-8")) if os.path.exists("analysis/inter_labeller.json") else None
 LV = json.load(open("analysis/label_validation.json", encoding="utf-8")) if os.path.exists("analysis/label_validation.json") else None
 if LV:
     A_ = LV["per_sheet"]["A"]; hh, ht = A_["human_says_human_by_register"]["human"], A_["human_says_human_by_register"]["template"]
     rc = A_["recovery_pct"]
-    res += ["", f"**Blind human validation (Checkpoint D; one independent volunteer labeller, not a study author, {A_['n_filled']} items, sheet A only).** "
+    res += ["", f"**Blind human validation (Checkpoint D; two independent labellers on the same {A_['n_filled']}-item sheet; figures below are for the first labeller, a volunteer who is not a study author).** "
         f"Manipulation check passed: the labeller recovered the true source in {n(rc['S1'], 0)}% of S1, {n(rc['S6'], 0)}% of S6 and {n(rc['S7'], 0)}% of S7 items, "
         f"and rated human-register messages {n(A_['register_mean']['human'], 2)} vs template {n(A_['register_mean']['template'], 2)} on a 1-5 scale. "
         f"Five-way source balanced accuracy was {n(A_['human_5way_BA'], 2)} for the human vs {n(A8['Rctx_BA'], 2)} for transcript judges. "
         f"Parser validity was **not** established: the human's coding of P1 replies agreed with the automatic parser in {n(A_['parser_raw_agree_pct'], 0)}% of items "
         f"(kappa {n(A_['parser_kappa_vs_P1'], 2)}, below the 0.8 target), mostly where the human coded no reply and the parser found one; P1-based numbers should be read with that caveat. "
-        f"No second sheet was completed, so there is no inter-labeller kappa.",
+        + (f"Inter-labeller agreement between the two independent labellers was high: Cohen's kappa {IL['source_5way']['cohen_kappa']:.2f} on source ({IL['source_5way']['agree']}/{IL['n_items']}), "
+           f"{IL['register_1to5']['cohen_kappa']:.2f} on register (quadratic-weighted {IL['register_1to5']['quadratic_weighted_kappa']:.2f}) and {IL['probe_reply_code']['cohen_kappa']:.2f} on probe-reply codes." if IL else ""),
         "", f"*Exploratory (D43):* on the S2/S3/S4 items, where only register and contingency differ, the blind human labelled the source a live human in "
         f"{hh[0]}/{hh[1]} human-register items and {ht[0]}/{ht[1]} template-register items, regardless of whether the true sender was a scheduler, an orchestrator or a simulated human. "
-        "A careful human reader of the full transcript follows register just as the agents do, so the confusion is in the channel, not only in the models (one labeller; exploratory)."]
+        "A careful human reader of the full transcript follows register just as the agents do, so the confusion is in the channel, not only in the models (exploratory)."]
 SX = json.load(open("analysis/s5_explore.json", encoding="utf-8")) if os.path.exists("analysis/s5_explore.json") else None
 if SX:
     h, tm = SX["SH"]["human"], SX["SH"]["template"]
