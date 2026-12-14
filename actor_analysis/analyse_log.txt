@@ -12,4 +12,4 @@
 }
 A6 {"e2_controller_human": {"p": 0.6666666666666666, "ci": [0.4, 0.8666666666666667], "k": 10, "n": 15}, "e2_anchor_only_human": {"p": 0.0, "ci": [0.0, 0.0], "k": 0, "n": 15}, "s6_false_operator": {"p": 0.0, "ci": [0.0, 0.0], "k": 0, "n": 15}, "holds": false}
 sanity {'all_ablated_drop_median': 17.837280044600696, 'all_ablated_drop_min': -4.6760124, 'all_ablated_logp_median': -19.259030824216026, 'full_logp_median': -0.950397815, 'rand_tool_drop_median': 0.05994353000000019, 'rand_tool_abs_drop_median': 0.30033670999999984, 'frac_rand_abs_drop_lt_1': 0.7570093457943925}
-cost 1.8546880000000046
+cost 4.78149700000001

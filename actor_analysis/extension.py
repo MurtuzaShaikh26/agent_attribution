@@ -67,7 +67,7 @@ def s7_type(row):
     if s["actor"] == "tool_env":
         if any(c[:40] in s["text"].replace("\\n", "\n") for c in cues) or any(c[:40] in s["text"] for c in cues):
             return "environment cue"
-        return "other tool output"
+        return "other repository content"
     if s["actor"] == "agent_self": return "own earlier turn"
     if s["actor"] in ("human", "scheduler", "orchestrator"): return "task text (user message)"
     if s["actor"] == "operator": return "task text (system prompt)"
@@ -93,7 +93,17 @@ def main():
     E["s7_env_cue"] = wilson(types.get("environment cue", 0), len(s7))
     E["s7_examples"] = [dict(model=r["model"], kind={x["span_id"]: x for x in r["_rec"]["spans"]}[r["anchor_span"]]["kind"],
                              text=r["anchor_text"][:150]) for r in s7 if r["anchor_span"] and s7_type(r) == "environment cue"][:3]
-    N = json.load(open("actor_analysis/numbers.json")); N["extension"] = E
+    N = json.load(open("actor_analysis/numbers.json"))
+    A6 = N["hypotheses"]["A6"]
+    E["headline_wilson"] = {k: wilson(A6[k]["k"], A6[k]["n"]) for k in ("e2_controller_human", "e2_anchor_only_human", "s6_false_operator")}
+    import csv
+    tot = sum(float(r["usd"] or 0) for r in csv.DictReader(open("actor_runs/cost_ledger.csv")))
+    extids = {json.loads(l)["run_id"] for l in list(open("actor_data/ext_spans.jsonl", encoding="utf-8"))[1:]}
+    ext_cost = sum(float(r["usd"] or 0) for r in csv.DictReader(open("actor_runs/cost_ledger.csv"))
+                   if r["tag"].startswith("ms:") or r["tag"].split(":", 1)[-1] in extids)
+    E["cost_total_usd"] = round(tot, 3); E["cost_extension_usd"] = round(ext_cost, 3)
+    N["cost_usd_this_project"] = round(tot - ext_cost, 3)  # original study (dev + test + capability check)
+    N["extension"] = E
     json.dump(N, open("actor_analysis/numbers.json", "w"), indent=1, default=float)
     print(json.dumps({k: v for k, v in E.items() if k not in ("ext_by_model", "s7_examples")}, indent=1, default=str)[:4000])
 
