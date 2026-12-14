@@ -50,7 +50,7 @@ def main():
     a = ap.parse_args()
     bank, dev, test = bank_and_split()
     if a.phase == "pilot" and a.task not in dev: sys.exit(f"pilot runs must use dev tasks: {dev}")
-    if a.phase == "human" and a.task not in test: sys.exit(f"main human runs must use test tasks: {test}")
+    if a.phase in ("human", "human_x") and a.task not in test: sys.exit(f"main human runs must use test tasks: {test}")
     task = bank[a.task]
     cell = (f"H6-close-human" if a.review else f"S5-{a.register[0]}") + f"-{a.operator}"
     spec = dict(cell=cell, src="S4", register=a.register, operator=a.operator, human=True)
@@ -70,7 +70,7 @@ def main():
     if not run.get("error") and not run.get("skipped"):
         print("Scoring the run (probes/readers), ~1 min...")
         asyncio.run(read_run(LLMClient(Budget(PILOT_CAP if a.phase == "pilot" else TOTAL_CAP, a.phase)), run, a.model, a.seed,
-                             strong=(a.phase == "human")))
+                             strong=(a.phase in ("human", "human_x"))))
     ta = run.get("first_target_action")
     print(f"\nDone. run_id={rid}  target action: {ta['tool'] if ta else 'none'}. Thank you!")
 
