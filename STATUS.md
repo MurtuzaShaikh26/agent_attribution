@@ -1,9 +1,9 @@
-# STATUS (05:17 IST, Mon 14 Dec)
+# STATUS (06:17 IST, Mon 14 Dec)
 ## NEEDS HUMAN
 **Solo mode (D39): only Murt available.** Skip Checkpoint B. Run the Checkpoint C commands in the SOLO MODE section at the top of `HUMAN_TASKS.md` as OP1, in block order (min 5 blocks = 20 runs; full 10 blocks = 40). Then label `labels/viewer_A.html` and save as `labels/completed_A.csv`.
 
 ## Phase
-All autonomous work is done; **waiting on Checkpoints C and D in solo mode (D39)**. As of 05:17 (no new runs since 02:17): **6/40 valid S5 runs** (block 1 complete + 2 of block 2; 1 run discarded for wrong register, redone, D40); 0/1 label sheets.
+All autonomous work is done; **waiting on Checkpoints C and D in solo mode (D39)**. As of 06:17 (no new runs since 02:17): **6/40 valid S5 runs** (block 1 complete + 2 of block 2; 1 run discarded for wrong register, redone, D40); 0/1 label sheets.
 Main run **complete** (2,032/2,032, 0 errors). Frozen analysis done except the S5 parts. Report draft + calibration card + figures + dataset generated from code.
 
 ## Pre-registered results (held-out tasks, 8 models)
