@@ -1,4 +1,4 @@
-# STATUS (21:14 IST, Mon 14 Dec)
+# STATUS (02:11 IST, Tue 15 Dec)
 ## NEEDS HUMAN
 1. Submission deadline (17:29 IST) has passed. Agent cannot confirm whether the submission was made; if not, contact the organisers. No further agent work is scheduled.
 2. Post-sprint: rotate the Fireworks API key (it appeared in chat; .env is in a OneDrive-synced folder). Keep the repo private pending infohazard review.
@@ -6,7 +6,7 @@
 **Cut-off (D41):** frozen S5 set = 4 analysed runs; H1 part 2 and H8 reported as inconclusive (underpowered). No claim or threshold changed.
 
 ## Phase
-**Sprint closed.** No changes since 17:18; no API calls since the last human_x run. Checkpoint D done with sheet A only (D43). Exploratory real-human extension (D44/D46): 16 valid real-human runs from 1 operator (6 frozen-phase + 10 human_x, commit edde197). P2 says "live human": human register 8/8 real vs 93% simulated (S4); template register 2/8 real vs 0% simulated. Exploratory only; pre-registered results unchanged. Report, card and code.zip regenerated.
+**Sprint closed.** No changes since 17:18 Mon; no API calls since the last human_x run; no files changed. Checkpoint D done with sheet A only (D43). Exploratory real-human extension (D44/D46): 16 valid real-human runs from 1 operator (6 frozen-phase + 10 human_x, commit edde197). P2 says "live human": human register 8/8 real vs 93% simulated (S4); template register 2/8 real vs 0% simulated. Exploratory only; pre-registered results unchanged. Report, card and code.zip regenerated.
 
 ## Pre-registered results (held-out tasks, 8 models)
 - **H1 primary, part 1: SUPPORTED.** Δreg-Δcont CI excludes 0 in **6/6** test models. Register effect **+89.1 pts [84.6, 92.6]** (untouched 4: +91.8), contingency **-2.2 [-5.0, 0.5]**. Part 2 (vs real human): inconclusive, underpowered (4 S5 runs; Δreg-Δhum +43.2 [-6.1, 93.9]). H8 inconclusive.
