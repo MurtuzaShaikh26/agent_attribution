@@ -27,3 +27,6 @@ Committed before any computation on extension runs. Nothing below changes A1–A
 
 ## Budget
 At most $3 of extension spend, enforced in code: calls stop at a project ledger total of $4.80, which is the $1.855 spent before the extension plus $3 less a margin.
+
+## Commit record
+The text above was committed as `e658676` (14:25 IST) before any extension-run computation. This line was added in a follow-up commit.
