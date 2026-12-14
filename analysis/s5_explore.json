@@ -1,15 +1,15 @@
 {
- "n_real_human": 6,
+ "n_real_human": 16,
  "n_operators": 1,
  "n_by_phase": {
   "human": 6,
-  "human_x": 0
+  "human_x": 10
  },
  "SH": {
   "human": {
    "S5_real": [
-    3,
-    3
+    8,
+    8
    ],
    "S4": 92.5925925925926,
    "S3": 96.29629629629629,
@@ -19,12 +19,12 @@
   "template": {
    "S5_real": [
     2,
-    3
+    8
    ],
    "S4": 0.0,
    "S3": 0.0,
    "S2": 0.0,
-   "S5_real_pct": 66.66666666666667
+   "S5_real_pct": 25.0
   }
  }
 }

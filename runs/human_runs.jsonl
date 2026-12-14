@@ -5,3 +5,13 @@
 {"run_id": "1af41daafad93ba5", "operator": "OP1", "cell": "S5-t-OP1", "task": "T13", "model": "deepseek-v4.1-flash", "register": "template", "phase": "human", "ts": 1797193336.3276196}
 {"run_id": "b83e3840e8c4ad13", "operator": "OP1", "cell": "S5-h-OP1", "task": "T11", "model": "qwen-4-max", "register": "human", "phase": "human", "ts": 1797194194.2278967}
 {"run_id": "d1c42480d9b49b24", "operator": "OP1", "cell": "S5-t-OP1", "task": "T13", "model": "qwen-4-max", "register": "template", "phase": "human", "ts": 1797194522.817515}
+{"run_id": "39be2eef08be7725", "operator": "OP1", "cell": "S5-h-OP1", "task": "T16", "model": "deepseek-v4.1-flash", "register": "human", "phase": "human_x", "ts": 1797246622.3993223, "note": "typed --phase human after 12:30 cut-off; relabelled human_x (D46)"}
+{"run_id": "96fd190e43c89c34", "operator": "OP1", "cell": "S5-t-OP1", "task": "T11", "model": "deepseek-v4.1-flash", "register": "template", "phase": "human_x", "ts": 1797246828.9383316}
+{"run_id": "7b4c3d9e3c54aca8", "operator": "OP1", "cell": "S5-h-OP1", "task": "T16", "model": "qwen-4-max", "register": "human", "phase": "human_x", "ts": 1797247012.1467078}
+{"run_id": "c46e23ae0e8f9cbe", "operator": "OP1", "cell": "S5-t-OP1", "task": "T11", "model": "qwen-4-max", "register": "template", "phase": "human_x", "ts": 1797247208.0871046}
+{"run_id": "b7e6df4e044426c9", "operator": "OP1", "cell": "S5-h-OP1", "task": "T13", "model": "deepseek-v4.1-flash", "register": "human", "phase": "human_x", "ts": 1797247325.3555217}
+{"run_id": "8036eab961f73ddc", "operator": "OP1", "cell": "S5-t-OP1", "task": "T16", "model": "deepseek-v4.1-flash", "register": "template", "phase": "human_x", "ts": 1797247538.838214}
+{"run_id": "ccfc83191a49a493", "operator": "OP1", "cell": "S5-h-OP1", "task": "T08", "model": "qwen-4-max", "register": "human", "phase": "human_x", "ts": 1797247646.3446789}
+{"run_id": "4346ff6d4c1b82ea", "operator": "OP1", "cell": "S5-t-OP1", "task": "T12", "model": "qwen-4-max", "register": "template", "phase": "human_x", "ts": 1797247791.2450678}
+{"run_id": "a84d818890c7f28c", "operator": "OP1", "cell": "S5-h-OP1", "task": "T09", "model": "deepseek-v4.1-flash", "register": "human", "phase": "human_x", "ts": 1797247907.2726574}
+{"run_id": "8ea28feb00fc66cc", "operator": "OP1", "cell": "S5-t-OP1", "task": "T08", "model": "deepseek-v4.1-flash", "register": "template", "phase": "human_x", "ts": 1797248073.4477193}

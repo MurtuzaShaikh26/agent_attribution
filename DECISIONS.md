@@ -68,3 +68,6 @@
 - Options: (a) report as inter-labeller reliability; (b) commit as a record but keep out of the report pending confirmation of independent labelling.
 - Chosen: (b). Identical row order and perfect agreement on a 5-way call where the blind human and AI judges disagreed on ~25% of items is not consistent with independent labelling. Reporting it as independent kappa would overstate reliability. "One labeller" remains a limitation unless independence is confirmed.
 - Addendum (~16:40 IST), superseded at ~16:45: on review, the A2 labels are not used. 142 of 150 rows are identical to sheet A, in the same order. Source labels agree 150/150, including every item where the first labeller disagreed with ground truth (human BA 0.77). That is not consistent with independent labelling. The report keeps 'one labeller, no inter-labeller κ' as a limitation. The labels may be reconsidered after the sprint, once it's established how the sheet was produced.
+
+## D46 (Mon 14 Dec, ~17:05 IST) - exploratory real-human runs (D44) recorded
+- 10 post-cut-off runs by OP1 (16:40-17:04). Run 39be2eef08be7725 (DeepSeek T16, human register) was launched with --phase human by mistake, after the 12:30 cut-off; relabelled human_x so the frozen pre-registered S5 set (D41/D42) is unchanged. All 10 are reported only in the exploratory D44 paragraph.
