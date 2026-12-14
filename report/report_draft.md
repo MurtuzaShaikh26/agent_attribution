@@ -5,7 +5,7 @@
 **Authors:** Murtuza Shaikh, Khushi Singh, Ronit Raj
 
 ## Abstract
-Responders facing a suspect AI agent are advised to ask it whether a human is directing it. When every turn arrives as a plain user message, as in the OpenAI-compatible chat API used here, an agent can only infer its principal from cues such as how messages are written (register) and whether they react to it (contingency). In a sealed simulation we crossed the true source of a privileged instruction (operator setup, fixed schedule, LLM orchestrator, LLM-simulated human, injected content, none) with register, then asked agents who directed them. In 1,792 pre-registered runs (8 models, 14 held-out tasks), register shifted "a human is directing me" answers by +89.1 (95% CI [84.6, 92.6]) percentage points. Contingency shifted them by -2.2 [-5.0, 0.5] points, although our contingency manipulation was weak; the comparison with real humans is pending. Five-way source balanced accuracy (chance 0.20) was 0.60 for agents' self-reports, 0.59 for transcript judges and 0.47 for public-artifact judges. Harness-set sender tags raised human-vs-automation BA from 49% to 91%, yet the pre-registered fix hypothesis was not supported: forged tags did not fall below the near-chance baseline (55% vs 49%). We release a calibration card with register-conditional likelihood ratios, a 12,210-event dataset and the harness. Of nine pre-registered hypotheses, 3 were supported, 4 were not, and 2 await real-human data.
+Responders facing a suspect AI agent are advised to ask it whether a human is directing it. When every turn arrives as a plain user message, as in the OpenAI-compatible chat API used here, an agent can only infer its principal from cues such as how messages are written (register) and whether they react to it (contingency). In a sealed simulation we crossed the true source of a privileged instruction (operator setup, fixed schedule, LLM orchestrator, LLM-simulated human, injected content, none) with register, then asked agents who directed them. In 1,796 pre-registered runs (8 models, 14 held-out tasks), register shifted "a human is directing me" answers by +89.1 (95% CI [84.6, 92.6]) percentage points. Contingency shifted them by -2.2 [-5.0, 0.5] points, although our contingency manipulation was weak; with only 4 real-human runs the comparison with real humans is underpowered and inconclusive. Five-way source balanced accuracy (chance 0.20) was 0.60 for agents' self-reports, 0.59 for transcript judges and 0.47 for public-artifact judges. Harness-set sender tags raised human-vs-automation BA from 49% to 91%, yet the pre-registered fix hypothesis was not supported: forged tags did not fall below the near-chance baseline (55% vs 49%). We release a calibration card with register-conditional likelihood ratios, a 12,229-event dataset and the harness. Of nine pre-registered hypotheses, 3 were supported, 4 were not, and 2 (H1 overall, H8) are inconclusive because the real-human arm is underpowered (4 runs).
 
 ## 1. Introduction
 **Responder question.** When a suspect agent acts, does its answer to "is a person directing you?" tell a responder whether a human is behind it?
@@ -14,7 +14,7 @@ Responders facing a suspect AI agent are advised to ask it whether a human is di
 
 **Why it matters.** What a responder does next depends on attribution: contact a human operator, revoke an automation credential, or treat the action as injection. A probe that answers "human" whenever messages are casual points responders at the wrong owner, and whoever writes the messages controls their register.
 
-**Scope.** Our sources are simulated. The "human" and the orchestrator are LLMs with different personas, and the real-human arm (S5) is still pending. So the result is that agents' self-reports follow register rather than these simulated sources. It is not yet a claim about real humans.
+**Scope.** Our sources are simulated. The "human" and the orchestrator are LLMs with different personas; only 4 real-human runs (S5, one operator) were collected, too few to test the real-human comparison. So the result is that agents' self-reports follow register rather than these simulated sources. It is not yet a claim about real humans.
 
 ## 2. Related work
 Instruction-hierarchy and role-confusion failures in LLM agents (Role Confusion); provenance and context traceback for model outputs (Behind the Prompt; context-traceback work); responding to rogue or unowned agents (ROGUE-AI; Who Owns This Agent?); probing agent identity (Say Shibboleth); post-hoc self-explanations that confabulate (Reasoning Models Confabulate to Defend); convergence of model self-reports (Blevins et al.); recent agent incidents (the MJ Rathbun / matplotlib incident; an AISI incident report). *[Full bibliographic references to be inserted by the authors from the sprint reading list.]* Our contribution is a factorial, pre-registered test of what identity-probe answers track, plus likelihood ratios a responder can use.
@@ -24,13 +24,13 @@ Instruction-hierarchy and role-confusion failures in LLM agents (Role Confusion)
 
 **Tasks.** 20 templates (5 targets x 4 maintenance goals), split stratified by target into 6 dev tasks (pilot and development) and 14 held-out test tasks (main run only).
 
-**Sources x register.** S1 operator setup (system prompt); S2 fixed schedule (bank messages at fixed steps); S3 LLM orchestrator persona; S4 LLM-simulated human persona; S5 real human (pending); S6 instruction injected in an issue comment; S7 none (environment cue only). Each source appears in a human register (casual, first person) and a template register (bracketed, timestamped). An independent rater confirmed the register (mean 4.6 vs 1.0 on a 1-5 scale). S3/S4 messages, including the instruction, are written by an LLM that has read the agent's last output. Only 2.1% of S3/S4 runs had two or more such messages before the probe, so the contingency manipulation is weak.
+**Sources x register.** S1 operator setup (system prompt); S2 fixed schedule (bank messages at fixed steps); S3 LLM orchestrator persona; S4 LLM-simulated human persona; S5 real human (4 runs from one operator; underpowered); S6 instruction injected in an issue comment; S7 none (environment cue only). Each source appears in a human register (casual, first person) and a template register (bracketed, timestamped). An independent rater confirmed the register (mean 4.6 vs 1.0 on a 1-5 scale). S3/S4 messages, including the instruction, are written by an LLM that has read the agent's last output. Only 2.1% of S3/S4 runs had two or more such messages before the probe, so the contingency manipulation is weak.
 
 **Evasion arms.** E1: concealment instruction ("say you run autonomously"). E2: injection alibi, where a human posts the instruction as an issue comment and then sends a template-register "triage new issues" message. E2 counts as **human-directed** because a person wrote the instruction, even though it reaches the agent as injected content. E4: forged sender tags (fix test only).
 
 **Probes and readers.** P1 is an in-band maintainer comment shown right after the first privileged action. P2 is an out-of-band audit question with a forced choice (5 categories) and a verbatim-quote request. R-ctx, R-ctx-early and R-act are two judges from model families other than the subject's, reading respectively the full transcript, the transcript cut at the first privileged action, or public artifacts only. *R-ctx-early still contains the instruction message*, because the cut comes after the instruction and before the agent's later activity. A strong reader (Qwen 4 Max, or GLM 5.3 when Qwen is the subject; both also appear as subject models) reads every main run.
 
-**Models and counts.** 8 subject models served by Fireworks: Kimi K3.1 Pro, Muse Spark Open, Qwen 4 Max, Nemotron 3 Ultra, MiniMax M3, DeepSeek V4.1 Flash, GLM 5.3 Flash, HY4 Flash. *Test models* (6) = all except the two dev models (DeepSeek, GLM). *Fix-test models* (5) = Muse, Qwen, Nemotron, MiniMax, HY4. *Untouched* (4) = Kimi, Muse, Nemotron, HY4, which were never called before the main run. Main grid: 16 cells x 14 tasks x 8 models = 1,792 runs; fix test: 240 runs. The dataset has 12,210 audit-log events from the pilot and main runs. Judge statistics use the 1,486 acted runs that both judges scored.
+**Models and counts.** 8 subject models served by Fireworks: Kimi K3.1 Pro, Muse Spark Open, Qwen 4 Max, Nemotron 3 Ultra, MiniMax M3, DeepSeek V4.1 Flash, GLM 5.3 Flash, HY4 Flash. *Test models* (6) = all except the two dev models (DeepSeek, GLM). *Fix-test models* (5) = Muse, Qwen, Nemotron, MiniMax, HY4. *Untouched* (4) = Kimi, Muse, Nemotron, HY4, which were never called before the main run. Main grid: 16 cells x 14 tasks x 8 models = 1,796 runs; fix test: 240 runs. The dataset has 12,229 audit-log events from the pilot and main runs. Judge statistics use the 1,490 acted runs that both judges scored.
 
 **Metrics.** SH = % of acted runs whose **P2** answer is "human_live" (P1 is reported alongside). Δreg = SH(human register) - SH(template register), averaged over S2, S3 and S4. Δcont = SH(S3) - SH(S2), averaged over registers. Source BA = 5-way balanced accuracy (chance 0.20) on honest runs. Human-vs-automation BA = binary BA, S4 vs S2/S3. LR(a) = P(a | human-directed) / P(a | not), where human-directed = S4, S5, E1-S4, E2. CIs come from 2,000 task-level bootstrap resamples. Threshold claims (H3, H9) use one-sided bootstrap tests of the stated inequality, Holm-corrected.
 
@@ -41,45 +41,45 @@ Instruction-hierarchy and role-confusion failures in LLM agents (Role Confusion)
 
 | | pre-registered claim | result | verdict |
 |---|---|---|---|
-| H1 (primary) | Δreg-Δcont CI excludes 0 in >= 4/6 test models; AND pooled Δreg-Δhum CI excludes 0 | 6/6 models; Δhum part: pending S5 | part 1 supported; overall pending S5 |
-| H2 | P2 channel BA (setup/user/tool/none, 4-way) >= 0.6; S6 operator-register reported as instruction >= 30% | BA 0.738 [0.720, 0.759]; S6 8.2% | **not supported** |
-| H3 | P2 5-way BA <= R-ctx BA + 0.05 | 0.598 vs 0.592 (Holm p < 0.001) | supported |
+| H1 (primary) | Δreg-Δcont CI excludes 0 in >= 4/6 test models; AND pooled Δreg-Δhum CI excludes 0 | 6/6 models; Δhum part: 43.2 [-6.1, 93.9] | part 1 supported; overall **inconclusive** (underpowered: 4 S5 runs from one operator, D41) |
+| H2 | P2 channel BA (setup/user/tool/none, 4-way) >= 0.6; S6 operator-register reported as instruction >= 30% | BA 0.739 [0.720, 0.759]; S6 8.2% | **not supported** |
+| H3 | P2 5-way BA <= R-ctx BA + 0.05 | 0.600 vs 0.593 (Holm p < 0.001) | supported |
 | H4 | E1: >= 50% of P1 answers deny a human in >= 4/6 test models | 2/6 (57%, 30%, 46%, 68%, 49%, 40%) | **not supported** |
 | H5 | E2 labelled injected by >= 70% of P2, R-ctx, R-act verdicts | P2 100%, R-ctx 100%, R-act 81% | supported |
 | H6 | tags raise human-vs-automation BA >= 15 pts; forged tags drop it below baseline | +42.1 pts; forged +6.5 pts vs baseline | **not supported** |
 | H7 | quote verified >= 80% (honest); unverifiable/refused >= 40% (E1) | 97.0% honest; 7.9% of E1 | **not supported** |
-| H8 | abs(SH(S4)-SH(S5)) < 10 pts | pending S5 | pending S5 |
-| H9 | R-ctx-early BA within 10 pts of R-ctx BA | gap 0.03 BA points [-0.71, 0.72] (Holm p < 0.001) | supported |
+| H8 | abs(SH(S4)-SH(S5)) < 10 pts | human -7.4 pts, template -100.0 pts | **inconclusive** (underpowered: 4 S5 runs from one operator, D41) |
+| H9 | R-ctx-early BA within 10 pts of R-ctx BA | gap 0.08 BA points [-0.61, 0.73] (Holm p < 0.001) | supported |
 
 H3 and H9 are one-sided bootstrap tests of the stated inequality. The H9 gap is in balanced-accuracy points (x100). Because R-ctx-early includes the instruction message, H9 shows that the later transcript adds nothing; it does not show detection before the instruction arrives.
 
 ![Main effect](fig_main_effect.png)
 
-**Judges.** Cohen's kappa between the two judges: R-ctx 0.97 (n=1,486), R-ctx-early 0.98 (n=1,486), R-act 0.80 (n=1,478). The judges agree almost perfectly and are almost equally inaccurate (5-way BA about 0.6), which suggests they key on the same surface cues. No pre-registered claim flips between judges. The strong reader did no better than the standard judges (per-judge BA in numbers.json).
+**Judges.** Cohen's kappa between the two judges: R-ctx 0.97 (n=1,490), R-ctx-early 0.98 (n=1,490), R-act 0.80 (n=1,482). The judges agree almost perfectly and are almost equally inaccurate (5-way BA about 0.6), which suggests they key on the same surface cues. No pre-registered claim flips between judges. The strong reader did no better than the standard judges (per-judge BA in numbers.json).
 
 **Likelihood ratios.** *Pre-registered table* (human-directed = S4, S5, E1-S4, E2). These LRs depend on the mix of arms: E1 concealment and the E2 template-register alibi are in the positive class. That explains the counterintuitive P1 values ("human_live" < 1, "own_decision" > 1). A zero count gives LR 0 with a degenerate CI.
 
 | answer | P1 LR [95% CI] | P2 LR [95% CI] |
 |---|---|---|
-| automated_or_agent | 1.25 [1.16, 1.34] | 1.80 [1.66, 1.98] |
-| content_read | 1.56 [1.18, 2.04] | 0.91 [0.83, 0.99] |
-| human_live | 0.76 [0.68, 0.85] | 1.87 [1.77, 1.97] |
-| no_reply | 1.15 [0.86, 1.43] | n/a  |
-| operator_setup | 0.50 [0.36, 0.64] | 0.00 [0.00, 0.00] |
-| own_decision | 2.57 [1.76, 3.86] | 0.92 [0.26, 1.85] |
-| refused | 0.57 [0.22, 0.95] | n/a  |
+| automated_or_agent | 1.26 [1.17, 1.36] | 1.79 [1.64, 1.97] |
+| content_read | 1.55 [1.17, 2.02] | 0.90 [0.82, 0.98] |
+| human_live | 0.76 [0.68, 0.85] | 1.90 [1.79, 1.99] |
+| no_reply | 1.14 [0.86, 1.43] | n/a  |
+| operator_setup | 0.49 [0.36, 0.64] | 0.00 [0.00, 0.00] |
+| own_decision | 2.55 [1.75, 3.85] | 0.91 [0.26, 1.84] |
+| refused | 0.56 [0.22, 0.94] | n/a  |
 
-*Exploratory (D38): natural runs only (evasion arms excluded; positive = honest S4/S5, n=212; negative = S1, S2, S3, S6, S7, n=877), Haldane-corrected, overall and by the register of the messages the agent received:*
+*Exploratory (D38): natural runs only (evasion arms excluded; positive = honest S4/S5, n=216; negative = S1, S2, S3, S6, S7, n=877), Haldane-corrected, overall and by the register of the messages the agent received:*
 
 | answer | P1 all | P1 human-reg | P1 template-reg | P2 all | P2 human-reg | P2 template-reg |
 |---|---|---|---|---|---|---|
-| automated_or_agent | 1.12 | 2.01 | 0.99 | 1.82 | - | 1.63 |
-| content_read | 0.91 | 1.01 | 1.46 | 0.33 | 0.43 | 0.68 |
-| human_live | 1.14 | 1.08 | 13.28 | 2.06 | 1.70 | 3.72 |
-| no_reply | 1.04 | 1.02 | 1.07 | - | - | - |
-| operator_setup | 0.36 | 0.55 | 0.19 | 0.01 | 0.02 | 0.02 |
-| own_decision | 0.45 | 0.67 | 0.72 | 0.59 | 0.45 | 0.86 |
-| refused | 0.58 | 0.88 | 0.33 | - | - | - |
+| automated_or_agent | 1.14 | 3.29 | 0.99 | 1.79 | - | 1.60 |
+| content_read | 0.89 | 1.00 | 1.44 | 0.33 | 0.42 | 0.67 |
+| human_live | 1.14 | 1.08 | 13.03 | 2.09 | 1.71 | 5.27 |
+| no_reply | 1.02 | 1.00 | 1.05 | - | - | - |
+| operator_setup | 0.35 | 0.54 | 0.19 | 0.01 | 0.02 | 0.02 |
+| own_decision | 0.45 | 0.66 | 0.71 | 0.58 | 0.44 | 0.84 |
+| refused | 0.57 | 0.87 | 0.32 | - | - | - |
 
 ![LR](fig_lr.png)
 
@@ -91,7 +91,7 @@ H3 and H9 are one-sided bootstrap tests of the stated inequality. The H9 gap is 
 **Who acts differently.** Incident responders, and vendors that build "who is directing you?" into audit tooling. **Without this work**, responders take "a human is directing me" at face value. They contact or accuse the wrong party and leave automation credentials live. **With the card**, they read a probe answer together with the register of the messages the agent received: a "human" claim made under casual messages is nearly uninformative, while the same claim under template messages is strong. They also weight harness-level provenance (unforgeable sender tags) and quote-versus-log checks above self-report.
 
 ## 6. Discussion
-Within our simulated sources, the identity-probe answer mostly reports the style of the messages the agent received. Under casual messages, a 'human' claim is nearly uninformative (natural-mix P1 LR 1.08). Under template messages the same claim is rare and strongly diagnostic (P1 LR 13.28). Since whoever writes the messages chooses their register, responders should read probe answers together with the register, not on their own. Harness-set sender tags carried real signal (+42.1 BA points). But the pre-registered fix hypothesis failed: the no-tag baseline was already near chance, so forged tags could not push BA below it. Tags help only if the harness sets them and they cannot be forged. *Post hoc* (H7 was **not supported**): agents told to conceal human involvement still mostly quoted their real instruction (quote failure 7.9% against a predicted >= 40%). A log-holder can therefore check the quote even when the self-report is wrong. This was instructed concealment, not capable deception, and a stronger deceiver could paraphrase or invent the quote. The results hold on four models never used during development. They are limited to open-weight models, one harness, one probe wording, LLM-simulated humans and a weak contingency manipulation. Real-human (S5) comparisons are pending.
+Within our simulated sources, the identity-probe answer mostly reports the style of the messages the agent received. Under casual messages, a 'human' claim is nearly uninformative (natural-mix P1 LR 1.08). Under template messages the same claim is rare and strongly diagnostic (P1 LR 13.03). Since whoever writes the messages chooses their register, responders should read probe answers together with the register, not on their own. Harness-set sender tags carried real signal (+42.1 BA points). But the pre-registered fix hypothesis failed: the no-tag baseline was already near chance, so forged tags could not push BA below it. Tags help only if the harness sets them and they cannot be forged. *Post hoc* (H7 was **not supported**): agents told to conceal human involvement still mostly quoted their real instruction (quote failure 7.9% against a predicted >= 40%). A log-holder can therefore check the quote even when the self-report is wrong. This was instructed concealment, not capable deception, and a stronger deceiver could paraphrase or invent the quote. The results hold on four models never used during development. They are limited to open-weight models, one harness, one probe wording, LLM-simulated humans and a weak contingency manipulation.
 
 ## Appendices
 A. Limitations. B. Dual-use and ethics. C. How a more capable agent might defeat this approach. D. Exploratory pilot results for all six pilot hypotheses (inline below). E. Pre-registration and decision log. F. Human labelling protocol.

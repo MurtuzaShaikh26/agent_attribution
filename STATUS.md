@@ -1,12 +1,12 @@
-# STATUS (12:17 IST, Mon 14 Dec)
+# STATUS (12:45 IST, Mon 14 Dec)
 ## NEEDS HUMAN
-**Solo mode (D39): only Murt available.** Skip Checkpoint B. Run the Checkpoint C commands in the SOLO MODE section at the top of `HUMAN_TASKS.md` as OP1, in block order (min 5 blocks = 20 runs; full 10 blocks = 40). Then label `labels/viewer_A.html` and save as `labels/completed_A.csv`.
+1. **Optional:** label `labels/viewer_A.html` -> save `labels/completed_A.csv` (adds the human manipulation check). Skip if short on time; it will be listed as a limitation.
+2. **Required by 16:00:** fill in related-work references (placeholder in the report), paste `report/report_draft.md` + figures into the Apart Google Doc template, upload files per `SUBMISSION_CHECKLIST.md`, submit.
 
 **Cut-off (D41):** S5 analysis freezes at 12:30 IST with whatever complete blocks exist. With fewer than 5 blocks, H1 part 2 and H8 are reported as underpowered/inconclusive with n stated; no claim or threshold changes.
 
 ## Phase
-All autonomous work is done; **waiting on Checkpoints C and D in solo mode (D39)**. As of 12:17 (no new runs since 02:17; FINALISING: S5 analysis started on 1 complete block (4 runs); runs added before 12:30 will be folded in by a cheap local re-run; complete-blocks filter for D41 implemented in analysis/s5_blocks.py, currently 1 complete block = 4 runs; S5 analysis pipeline smoke-tested on partial data at 07:20, runs end to end, outputs restored, no partial result used): **6/40 valid S5 runs** (block 1 complete + 2 of block 2; 1 run discarded for wrong register, redone, D40); 0/1 label sheets.
-Main run **complete** (2,032/2,032, 0 errors). Frozen analysis done except the S5 parts. Report draft + calibration card + figures + dataset generated from code.
+**S5 cut-off applied (D41/D42).** 6 valid S5 runs, 1 complete block (4 runs) analysed. H1 part 1 SUPPORTED (6/6 models); H1 overall and H8 reported **inconclusive (underpowered)**. Report, card, figures and dataset regenerated from code. Optional: Checkpoint D labels.
 
 ## Pre-registered results (held-out tasks, 8 models)
 - **H1 primary, part 1: SUPPORTED.** Δreg-Δcont CI excludes 0 in **6/6** test models. Register effect **+89.1 pts [84.6, 92.6]** (untouched 4: +91.8), contingency **-2.2 [-5.0, 0.5]**. Part 2 (vs real human) PENDING S5.
