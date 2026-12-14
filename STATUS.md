@@ -1,6 +1,8 @@
-# STATUS (14:17 IST, Mon 14 Dec)
+# STATUS (15:17 IST, Mon 14 Dec)
 ## NEEDS HUMAN
-**Required by 17:00 (hard deadline 17:29):** fill in related-work references (placeholder in the report), paste `report/report_draft.md` + 4 figures into the Apart Google Doc template, upload `report/card.md`, `data/attribution_events.jsonl`, `data/README.md`, `submission/code.zip` to Drive, submit. See `SUBMISSION_CHECKLIST.md`.
+1. **Second label sheet (labels/completed_A2.csv) is on hold, not committed and not analysed:** its source_5way matches sheet A on 150/150 items, which suggests it was not labelled independently. Confirm independence, or do a fresh 30-50-item pass in a new browser; otherwise it stays out (one labeller remains a limitation).
+2. Optional exploratory real-human runs (`--phase human_x`, D44): 0 so far.
+3. **Required by 17:00 (hard 17:29):** references, Google Doc paste-in, Drive upload, submit (`SUBMISSION_CHECKLIST.md`).
 
 **Cut-off (D41):** S5 analysis freezes at 12:30 IST with whatever complete blocks exist. With fewer than 5 blocks, H1 part 2 and H8 are reported as underpowered/inconclusive with n stated; no claim or threshold changes.
 
