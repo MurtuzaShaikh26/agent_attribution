@@ -1,4 +1,4 @@
-# STATUS (15:17 IST, Mon 14 Dec)
+# STATUS (16:17 IST, Mon 14 Dec)
 ## NEEDS HUMAN
 1. **Second label sheet (labels/completed_A2.csv) is on hold, not committed and not analysed:** its source_5way matches sheet A on 150/150 items, which suggests it was not labelled independently. Confirm independence, or do a fresh 30-50-item pass in a new browser; otherwise it stays out (one labeller remains a limitation).
 2. Optional exploratory real-human runs (`--phase human_x`, D44): 0 so far.
