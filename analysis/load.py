@@ -7,6 +7,9 @@ def load(phase):
         dp = "runs/human_discarded.jsonl"  # operator protocol slips, logged before any S5 analysis (D40)
         bad = {json.loads(l)["run_id"] for l in open(dp, encoding="utf-8")} if os.path.exists(dp) else set()
         recs = [r for r in recs if r["run_id"] not in bad and r.get("phase") == want and os.path.exists(f"runs/transcripts/{r['run_id']}.json")]
+        if phase == "human":
+            from analysis.s5_blocks import complete_only
+            recs = complete_only(recs)  # D41
     else:
         recs = json.load(open(f"runs/{phase}_results.json"))
     out = []
