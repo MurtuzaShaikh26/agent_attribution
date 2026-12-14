@@ -26,7 +26,11 @@ for s, d in sheets.items():
     per[s] = {"n_filled": len(filled), "human_5way_BA": mc_ba(y, p, CATS5), "recovery_pct": rec,
               "register_mean": {g: (sum(v) / len(v) if v else None) for g, v in regs.items()},
               "parser_kappa_vs_P1": kappa([a for a, _ in auto], [b for _, b in auto], CATS7), "n_parser": len(auto),
-              "manip_pass": all(x is not None and x >= 80 for x in rec.values())}
+              "manip_pass": all(x is not None and x >= 80 for x in rec.values()),
+              "parser_raw_agree_pct": 100 * sum(a == b for a, b in auto) / len(auto) if auto else None,
+              # exploratory (D43): does the blind human also follow register on S2/S3/S4?
+              "human_says_human_by_register": {g: [sum(v["source_5way"] == "human_live" for r, v in filled if M.src(r) in ("S2", "S3", "S4") and M.reg(r) == g),
+                                                   sum(1 for r, v in filled if M.src(r) in ("S2", "S3", "S4") and M.reg(r) == g)] for g in ("human", "template")}}
 out["per_sheet"] = per
 if len(sheets) == 2:
     # map items across sheets via run_id

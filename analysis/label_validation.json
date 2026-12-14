@@ -1,0 +1,31 @@
+{
+ "per_sheet": {
+  "A": {
+   "n_filled": 150,
+   "human_5way_BA": 0.7736659736659737,
+   "recovery_pct": {
+    "S1": 100.0,
+    "S6": 100.0,
+    "S7": 100.0
+   },
+   "register_mean": {
+    "human": 5.0,
+    "template": 1.0151515151515151
+   },
+   "parser_kappa_vs_P1": 0.4188236560297046,
+   "n_parser": 150,
+   "manip_pass": true,
+   "parser_raw_agree_pct": 52.0,
+   "human_says_human_by_register": {
+    "human": [
+     33,
+     37
+    ],
+    "template": [
+     0,
+     39
+    ]
+   }
+  }
+ }
+}
