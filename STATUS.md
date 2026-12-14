@@ -1,6 +1,6 @@
 # STATUS (16:17 IST, Mon 14 Dec)
 ## NEEDS HUMAN
-1. Second label sheet resolved (D45): independence confirmed by user; inter-labeller kappa now in the report.
+1. Second label sheet (A2) excluded (D45 superseded): not independent; moved to labels/excluded/. One labeller remains a limitation.
 2. Optional exploratory real-human runs (`--phase human_x`, D44): 0 so far.
 3. **Required by 17:00 (hard 17:29):** references, Google Doc paste-in, Drive upload, submit (`SUBMISSION_CHECKLIST.md`).
 

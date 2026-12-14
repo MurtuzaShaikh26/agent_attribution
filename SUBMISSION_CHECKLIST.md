@@ -13,7 +13,7 @@ Main text limit: 8 pages. Current: abstract 232 words; main text ~2,200 words (~
 
 ## Drive folder
 - report/card.md (calibration card)
-- data/attribution_events.jsonl + data/README.md
+- data folder: data/attribution_events.jsonl and data/README.md only (no labels files; A2 labels excluded, D45)
 - code: `submission/code.zip` (already built from git: attrib/, analysis/, tests/, scripts, prereg, decisions; no .env, no raw logs; key grep clean)
 
 ## Before submitting
