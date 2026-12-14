@@ -1,0 +1,4 @@
+ts,tag,model,prompt_tok,cached_tok,completion_tok,usd
+1797235161,captest,minimax-m3,1023,0,1,0.000308
+1797235163,captest,qwen-4-max,890,0,1,0.001339
+1797235181,captest,glm-5.3-flash,749,0,1,0.000113
